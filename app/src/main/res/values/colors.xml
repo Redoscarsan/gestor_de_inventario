@@ -2,4 +2,26 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    
+    <!-- Paleta Púrpura Gestor de Inventario -->
+    <color name="primary_purple">#583CB7</color>
+    <color name="primary_dark_purple">#43289B</color>
+    <color name="primary_light_purple">#8F73E3</color>
+    <color name="accent_purple">#9B81EB</color>
+    
+    <!-- Fondos Púrpura -->
+    <color name="bg_screen">#7557D0</color>
+    <color name="card_bg">#583CB7</color>
+    <color name="card_stroke">#9177E2</color>
+    
+    <!-- Textos en Blanco -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#FFFFFF</color>
+    <color name="text_muted">#FFFFFF</color>
+    
+    <!-- Insignias / Estados -->
+    <color name="badge_warning_bg">#43289B</color>
+    <color name="badge_warning_text">#FFFFFF</color>
+    <color name="badge_success_bg">#583CB7</color>
+    <color name="badge_success_text">#FFFFFF</color>
 </resources>

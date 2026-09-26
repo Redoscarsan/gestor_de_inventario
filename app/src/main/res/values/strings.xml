@@ -27,8 +27,12 @@
     
     <string name="footer_version">Versión 1.0</string>
     
-    <!-- Dialogo Integrantes -->
-    <string name="dialog_integrantes_titulo">Equipo de Desarrollo</string>
-    <string name="dialog_integrantes_mensaje">• Francisco Figueroa (Front-End)\n• Oscar Hormazábal (Back-End)\n• Matías Llanos (Back-End)\n\nTaller de Nuevas Tecnologías\nMetodologías y Calidad de Software\nInstituto Profesional Virginio Gómez</string>
-    <string name="dialog_btn_cerrar">Entendido</string>
+    <!-- Textos Pantalla Catálogo -->
+    <string name="titulo_catalogo">Catálogo de Productos</string>
+    <string name="hint_buscar_producto">Buscar producto</string>
+    <string name="ejemplo_prod_nombre">Producto 1</string>
+    <string name="ejemplo_prod_sku">Cód: #001</string>
+    <string name="ejemplo_prod_stock">Stock: X u.</string>
+    <string name="ejemplo_prod_precio">$***</string>
+    <string name="texto_sin_productos">No hay productos registrados</string>
 </resources>

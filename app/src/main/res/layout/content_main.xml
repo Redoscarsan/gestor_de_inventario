@@ -23,6 +23,7 @@
         android:layout_height="80dp"
         android:background="@color/primary_dark_purple"
         app:elevation="8dp"
+        app:itemIconSize="24dp"
         app:itemIconTint="@color/selector_nav_bottom"
         app:itemTextColor="@color/selector_nav_bottom"
         app:itemRippleColor="@color/card_stroke"

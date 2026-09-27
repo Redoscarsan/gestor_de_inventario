@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="@color/bg_screen"
+    android:background="@drawable/bg_screen_gradient"
     tools:context=".RegistrarProductoFragment">
 
     <LinearLayout
@@ -18,7 +18,7 @@
         android:paddingBottom="16dp">
 
         <!-- ========================================== -->
-        <!-- ENCABEZADO: Titulo y Subtitulo             -->
+        <!-- ENCABEZADO: Titulo Principal               -->
         <!-- ========================================== -->
         <TextView
             android:id="@+id/txtTituloRegistrar"
@@ -28,33 +28,22 @@
             android:fontFamily="@font/inter"
             android:text="@string/titulo_registrar"
             android:textColor="@color/white"
-            android:textSize="24sp"
+            android:textSize="28sp"
             android:textStyle="bold" />
 
         <!-- ========================================== -->
         <!-- FORMULARIO: Tarjeta delineada              -->
         <!-- ========================================== -->
-        <TextView
-            android:id="@+id/txtSubtituloRegistrar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="4dp"
-            android:fontFamily="@font/inter"
-            android:text="@string/subtitulo_registrar"
-            android:textColor="@color/white"
-            android:textSize="14sp" />
-
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardZonaFormulario"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="22dp"
             app:cardBackgroundColor="@color/card_bg"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="2dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="4dp"
             app:strokeColor="@color/card_stroke"
-            app:strokeWidth="1.5dp">
+            app:strokeWidth="2dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -71,7 +60,7 @@
                     android:labelFor="@+id/editNombreProducto"
                     android:text="@string/label_nombre_producto"
                     android:textColor="@color/white"
-                    android:textSize="13sp"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
 
                 <com.google.android.material.card.MaterialCardView
@@ -80,18 +69,19 @@
                     android:layout_marginTop="6dp"
                     android:layout_marginBottom="14dp"
                     app:cardBackgroundColor="@color/primary_dark_purple"
-                    app:cardCornerRadius="12dp"
+                    app:cardCornerRadius="8dp"
                     app:cardElevation="0dp"
                     app:strokeColor="@color/card_stroke"
-                    app:strokeWidth="1dp">
+                    app:strokeWidth="1.5dp">
 
                     <EditText
                         android:id="@+id/editNombreProducto"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:minHeight="48dp"
+                        android:minHeight="52dp"
                         android:background="@android:color/transparent"
                         android:fontFamily="@font/inter"
+                        android:hint="@string/hint_nombre_producto"
                         android:importantForAutofill="no"
                         android:inputType="textCapWords"
                         android:maxLines="1"
@@ -100,11 +90,12 @@
                         android:paddingEnd="14dp"
                         android:paddingBottom="12dp"
                         android:textColor="@color/white"
-                        android:textSize="14sp"
+                        android:textColorHint="#80FFFFFF"
+                        android:textSize="16sp"
                         tools:ignore="VisualLintTextFieldSize,TouchTargetSizeCheck" />
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- 2. Campo Codigo o SKU -->
+                <!-- 2. Campo Codigo -->
                 <TextView
                     android:id="@+id/lblCodigoProducto"
                     android:layout_width="wrap_content"
@@ -113,7 +104,7 @@
                     android:labelFor="@+id/editCodigoProducto"
                     android:text="@string/label_codigo_producto"
                     android:textColor="@color/white"
-                    android:textSize="13sp"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
 
                 <com.google.android.material.card.MaterialCardView
@@ -122,18 +113,19 @@
                     android:layout_marginTop="6dp"
                     android:layout_marginBottom="14dp"
                     app:cardBackgroundColor="@color/primary_dark_purple"
-                    app:cardCornerRadius="12dp"
+                    app:cardCornerRadius="8dp"
                     app:cardElevation="0dp"
                     app:strokeColor="@color/card_stroke"
-                    app:strokeWidth="1dp">
+                    app:strokeWidth="1.5dp">
 
                     <EditText
                         android:id="@+id/editCodigoProducto"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:minHeight="48dp"
+                        android:minHeight="52dp"
                         android:background="@android:color/transparent"
                         android:fontFamily="@font/inter"
+                        android:hint="@string/hint_codigo_producto"
                         android:importantForAutofill="no"
                         android:inputType="textCapCharacters"
                         android:maxLines="1"
@@ -142,7 +134,8 @@
                         android:paddingEnd="14dp"
                         android:paddingBottom="12dp"
                         android:textColor="@color/white"
-                        android:textSize="14sp"
+                        android:textColorHint="#80FFFFFF"
+                        android:textSize="16sp"
                         tools:ignore="VisualLintTextFieldSize,TouchTargetSizeCheck" />
                 </com.google.android.material.card.MaterialCardView>
 
@@ -169,7 +162,7 @@
                             android:labelFor="@+id/editStockProducto"
                             android:text="@string/label_stock_producto"
                             android:textColor="@color/white"
-                            android:textSize="13sp"
+                            android:textSize="15sp"
                             android:textStyle="bold" />
 
                         <com.google.android.material.card.MaterialCardView
@@ -177,18 +170,19 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             app:cardBackgroundColor="@color/primary_dark_purple"
-                            app:cardCornerRadius="12dp"
+                            app:cardCornerRadius="8dp"
                             app:cardElevation="0dp"
                             app:strokeColor="@color/card_stroke"
-                            app:strokeWidth="1dp">
+                            app:strokeWidth="1.5dp">
 
                             <EditText
                                 android:id="@+id/editStockProducto"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:minHeight="48dp"
+                                android:minHeight="52dp"
                                 android:background="@android:color/transparent"
                                 android:fontFamily="@font/inter"
+                                android:hint="@string/hint_stock_producto"
                                 android:importantForAutofill="no"
                                 android:inputType="number"
                                 android:maxLines="1"
@@ -197,7 +191,8 @@
                                 android:paddingEnd="14dp"
                                 android:paddingBottom="12dp"
                                 android:textColor="@color/white"
-                                android:textSize="14sp"
+                                android:textColorHint="#80FFFFFF"
+                                android:textSize="16sp"
                                 tools:ignore="VisualLintTextFieldSize,TouchTargetSizeCheck" />
                         </com.google.android.material.card.MaterialCardView>
                     </LinearLayout>
@@ -218,7 +213,7 @@
                             android:labelFor="@+id/editPrecioProducto"
                             android:text="@string/label_precio_producto"
                             android:textColor="@color/white"
-                            android:textSize="13sp"
+                            android:textSize="15sp"
                             android:textStyle="bold" />
 
                         <com.google.android.material.card.MaterialCardView
@@ -226,18 +221,19 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             app:cardBackgroundColor="@color/primary_dark_purple"
-                            app:cardCornerRadius="12dp"
+                            app:cardCornerRadius="8dp"
                             app:cardElevation="0dp"
                             app:strokeColor="@color/card_stroke"
-                            app:strokeWidth="1dp">
+                            app:strokeWidth="1.5dp">
 
                             <EditText
                                 android:id="@+id/editPrecioProducto"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:minHeight="48dp"
+                                android:minHeight="52dp"
                                 android:background="@android:color/transparent"
                                 android:fontFamily="@font/inter"
+                                android:hint="@string/hint_precio_producto"
                                 android:importantForAutofill="no"
                                 android:inputType="numberDecimal"
                                 android:maxLines="1"
@@ -246,7 +242,8 @@
                                 android:paddingEnd="14dp"
                                 android:paddingBottom="12dp"
                                 android:textColor="@color/white"
-                                android:textSize="14sp"
+                                android:textColorHint="#80FFFFFF"
+                                android:textSize="16sp"
                                 tools:ignore="VisualLintTextFieldSize,TouchTargetSizeCheck" />
                         </com.google.android.material.card.MaterialCardView>
                     </LinearLayout>
@@ -271,42 +268,48 @@
             android:layout_marginTop="24dp"
             android:orientation="vertical">
 
-            <!-- Boton Guardar (Llamativo y mas alto) -->
+            <!-- Boton Guardar (Llamativo y con sombra) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnGuardarProducto"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="64dp"
+                android:minHeight="58dp"
                 android:layout_gravity="center_horizontal"
                 android:fontFamily="@font/inter"
                 android:text="@string/btn_guardar_producto"
                 android:textColor="@color/white"
-                android:textSize="15sp"
+                android:textSize="16sp"
                 android:textStyle="bold"
+                app:icon="@drawable/ic_nav_add"
+                app:iconGravity="textStart"
+                app:iconPadding="10dp"
+                app:iconTint="@color/white"
                 app:backgroundTint="@color/primary_dark_purple"
-                app:cornerRadius="32dp"
+                app:cornerRadius="8dp"
+                app:elevation="6dp"
                 app:strokeColor="@color/white"
                 app:strokeWidth="2dp"
-                app:elevation="4dp"
                 tools:ignore="VisualLintButtonSize" />
 
-            <!-- Boton Cancelar (Secundario) -->
+            <!-- Boton Cancelar (Con sombra y borde blanco) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCancelarRegistro"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="58dp"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="14dp"
                 android:fontFamily="@font/inter"
                 android:text="@string/btn_cancelar"
                 android:textColor="@color/white"
-                android:textSize="14sp"
-                app:cornerRadius="29dp"
-                app:strokeColor="@color/card_stroke"
-                app:strokeWidth="1dp"
-                tools:ignore="VisualLintButtonSize,TextContrastCheck" />
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/card_bg"
+                app:cornerRadius="8dp"
+                app:elevation="4dp"
+                app:strokeColor="@color/white"
+                app:strokeWidth="2dp"
+                tools:ignore="VisualLintButtonSize" />
         </LinearLayout>
 
     </LinearLayout>

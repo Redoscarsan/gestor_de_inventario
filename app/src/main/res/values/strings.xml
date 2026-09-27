@@ -4,6 +4,7 @@
     
     <string name="first_fragment_label">Inicio</string>
     <string name="second_fragment_label">Inventario</string>
+    <string name="registrar_nav_label">Registrar</string>
     <string name="next">Ver Inventario</string>
     <string name="previous">VOLVER AL MENÚ</string>
 
@@ -11,16 +12,14 @@
     <string name="titulo_app">Gestor de Inventario</string>
     <string name="subtitulo_app">Sistema de Control de Existencias</string>
     
-    <string name="seccion_resumen">Resumen</string>
-    <string name="card_total_titulo">Total Productos Activos</string>
+    <string name="seccion_resumen">Resumen General</string>
+    <string name="card_total_titulo">Total Productos</string>
     <string name="card_total_valor">24</string>
-    <string name="card_total_sub">En catálogo activo</string>
     
     <string name="card_critico_titulo">Stock Bajo</string>
     <string name="card_critico_valor">3</string>
-    <string name="card_critico_sub">Requiere reposición</string>
     
-    <string name="seccion_acciones">Acciones Principales</string>
+    <string name="seccion_acciones">Acciones Rápidas</string>
     <string name="btn_ver_catalogo">VER INVENTARIO</string>
     <string name="btn_nuevo_producto">AGREGAR NUEVO PRODUCTO</string>
     <string name="btn_integrantes">Equipo de Desarrollo</string>
@@ -30,20 +29,42 @@
     <!-- Textos Pantalla Catálogo -->
     <string name="titulo_catalogo">Catálogo de Productos</string>
     <string name="hint_buscar_producto">Buscar producto</string>
-    <string name="ejemplo_prod_nombre">Producto 1</string>
-    <string name="ejemplo_prod_sku">Cód: #001</string>
-    <string name="ejemplo_prod_stock">Stock: X u.</string>
-    <string name="ejemplo_prod_precio">$***</string>
+    <string name="ejemplo_prod_nombre">Producto</string>
+    <string name="ejemplo_prod_sku">Código</string>
+    <string name="ejemplo_prod_stock">Stock: 0</string>
+    <string name="ejemplo_prod_precio">$ 0</string>
     <string name="texto_sin_productos">No hay productos registrados</string>
     <!-- Textos Formulario Registrar Producto -->
-    <string name="titulo_registrar">Registrar Nuevo Producto</string>
-    <string name="subtitulo_registrar">Ingresa los datos</string>
+    <string name="titulo_registrar">Registrar Producto</string>
     <string name="label_nombre_producto">Nombre del Producto</string>
+    <string name="hint_nombre_producto">Nombre</string>
     <string name="label_codigo_producto">Código</string>
+    <string name="hint_codigo_producto">Código</string>
     <string name="label_stock_producto">Stock Inicial</string>
+    <string name="hint_stock_producto">0</string>
     <string name="label_precio_producto">Precio</string>
+    <string name="hint_precio_producto">0</string>
     <string name="btn_guardar_producto">GUARDAR PRODUCTO</string>
     <string name="btn_cancelar">CANCELAR</string>
     <string name="msg_producto_guardado">Producto registrado con éxito</string>
     <string name="msg_campos_obligatorios">Por favor complete todos los campos</string>
+
+    <!-- Textos Pantalla Detalle y Ajuste de Stock -->
+    <string name="titulo_detalle">Detalle del Producto</string>
+    <string name="subtitulo_detalle">Información y control de existencias</string>
+    <string name="seccion_control_stock">Control de Existencias</string>
+    <string name="label_unidades_bodega">Unidades disponibles</string>
+    <string name="estado_disponible">Estado: Stock Disponible</string>
+    <string name="simbolo_restar">-</string>
+    <string name="simbolo_sumar">+</string>
+    <string name="ejemplo_contador_stock">12</string>
+    <string name="btn_guardar_cambios">GUARDAR CAMBIOS</string>
+    <string name="btn_eliminar_producto">ELIMINAR PRODUCTO</string>
+    <string name="btn_volver_catalogo">VOLVER AL CATÁLOGO</string>
+    <string name="dialog_eliminar_titulo">¿Eliminar Producto?</string>
+    <string name="dialog_eliminar_mensaje">¿Estás seguro de que deseas eliminar este producto del inventario? Esta acción no se puede deshacer.</string>
+    <string name="dialog_eliminar_confirmar">Sí, Eliminar</string>
+    <string name="dialog_eliminar_cancelar">Cancelar</string>
+    <string name="msg_stock_actualizado">Stock actualizado correctamente</string>
+    <string name="msg_producto_eliminado">Producto eliminado del inventario</string>
 </resources>

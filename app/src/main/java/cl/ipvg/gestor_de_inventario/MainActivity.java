@@ -45,15 +45,17 @@ public class MainActivity extends AppCompatActivity {
         if (navHostFragment != null) {
             NavController navController = navHostFragment.getNavController();
 
-            appBarConfiguration = new AppBarConfiguration.Builder(navController.getGraph()).build();
+            // Los 3 destinos principales en la barra superior
+            appBarConfiguration = new AppBarConfiguration.Builder(
+                    R.id.FirstFragment,
+                    R.id.SecondFragment,
+                    R.id.RegistrarProductoFragment
+            ).build();
             NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
-        }
 
-        binding.fab.setOnClickListener(
-                view -> Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                        .setAnchorView(R.id.fab)
-                        .setAction("Action", null).show()
-        );
+            // Conectar el menú inferior estilo Spotify
+            NavigationUI.setupWithNavController(binding.contentMain.bottomNavigation, navController);
+        }
     }
 
     @Override

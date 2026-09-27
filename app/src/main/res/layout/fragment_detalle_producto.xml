@@ -6,6 +6,8 @@
     android:layout_height="match_parent"
     android:fillViewport="true"
     android:background="@drawable/bg_screen_gradient"
+    tools:targetApi="p"
+    tools:ignore="UnusedAttribute"
     tools:context=".DetalleProductoFragment">
 
     <LinearLayout
@@ -48,7 +50,8 @@
             android:outlineSpotShadowColor="@color/shadow_purple_spot"
             android:outlineAmbientShadowColor="@color/shadow_purple_ambient"
             app:strokeColor="@color/card_glass_stroke"
-            app:strokeWidth="1.5dp">
+            app:strokeWidth="1.5dp"
+            tools:targetApi="p">
 
             <LinearLayout
                 android:layout_width="match_parent"

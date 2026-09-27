@@ -10,6 +10,8 @@
     android:paddingEnd="20dp"
     android:paddingTop="24dp"
     android:paddingBottom="16dp"
+    tools:targetApi="p"
+    tools:ignore="UnusedAttribute"
     tools:context=".CatalogoFragment">
 
     <!-- ========================================== -->
@@ -44,6 +46,7 @@
             android:insetBottom="0dp"
             android:insetLeft="0dp"
             android:insetRight="0dp"
+            android:contentDescription="@string/desc_buscar_producto"
             app:icon="@drawable/ic_search"
             app:iconGravity="textStart"
             app:iconPadding="0dp"
@@ -54,7 +57,7 @@
             app:elevation="2dp"
             android:outlineSpotShadowColor="@color/shadow_purple_spot"
             android:outlineAmbientShadowColor="@color/shadow_purple_ambient"
-            tools:ignore="VisualLintButtonSize" />
+            tools:ignore="VisualLintButtonSize,TouchTargetSizeCheck" />
     </LinearLayout>
 
     <!-- ========================================== -->

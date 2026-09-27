@@ -15,7 +15,8 @@
     android:outlineAmbientShadowColor="@color/shadow_purple_ambient"
     app:strokeWidth="0dp"
     tools:showIn="@layout/fragment_catalogo"
-    tools:ignore="VisualLintOverlap">
+    tools:ignore="DuplicateSpeakableTextCheck,VisualLintOverlap,UnusedAttribute"
+    tools:targetApi="p">
 
     <LinearLayout
         android:layout_width="match_parent"

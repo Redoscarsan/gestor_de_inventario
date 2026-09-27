@@ -6,11 +6,11 @@
     <color name="primary_light_purple">#8F73E3</color>
     <color name="accent_purple">#9B81EB</color>
     
-    <!-- Fondos Gradiente Modo Oscuro -->
-    <color name="bg_screen">#140D20</color>
-    <color name="bg_dark_top">#140D20</color>
-    <color name="bg_mid_purple">#1D102E</color>
-    <color name="bg_bottom_purple">#28143F</color>
+    <!-- Fondos Gradiente Modo Oscuro (Obsidiana a Amatista) -->
+    <color name="bg_screen">#0E071A</color>
+    <color name="bg_dark_top">#0E071A</color>
+    <color name="bg_mid_purple">#180D2C</color>
+    <color name="bg_bottom_purple">#261240</color>
     
     <!-- Tarjetas y Trazos Modo Oscuro -->
     <color name="card_bg">#381E6E</color>
@@ -51,4 +51,19 @@
     <color name="status_pill_stroke">#5934D399</color>
     <color name="status_pill_text">#6EE7B7</color>
     <color name="status_dot">#10B981</color>
+
+    <!-- Efectos Metálicos, Transparencias y Sombras (Modo Oscuro) -->
+    <color name="btn_metallic_top">#6F45D4</color>
+    <color name="btn_metallic_center">#48249C</color>
+    <color name="btn_metallic_bottom">#2C126B</color>
+    <color name="btn_metallic_highlight">#A386F5</color>
+
+    <color name="btn_glass_bg">#1AFFFFFF</color>
+    <color name="btn_glass_stroke">#33FFFFFF</color>
+
+    <color name="card_glass_bg">#E622143D</color>
+    <color name="card_glass_stroke">#508F73E3</color>
+
+    <color name="shadow_purple_spot">#CC000000</color>
+    <color name="shadow_purple_ambient">#80140A28</color>
 </resources>

@@ -8,9 +8,11 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
-    app:cardBackgroundColor="@color/card_bg"
+    app:cardBackgroundColor="@color/card_glass_bg"
     app:cardCornerRadius="0dp"
-    app:cardElevation="2dp"
+    app:cardElevation="3dp"
+    android:outlineSpotShadowColor="@color/shadow_purple_spot"
+    android:outlineAmbientShadowColor="@color/shadow_purple_ambient"
     app:strokeWidth="0dp"
     tools:showIn="@layout/fragment_catalogo"
     tools:ignore="VisualLintOverlap">

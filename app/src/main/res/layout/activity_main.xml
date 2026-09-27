@@ -12,6 +12,9 @@
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        app:elevation="6dp"
+        android:outlineSpotShadowColor="@color/shadow_purple_spot"
+        android:outlineAmbientShadowColor="@color/shadow_purple_ambient"
         android:fitsSystemWindows="true">
 
         <com.google.android.material.appbar.MaterialToolbar

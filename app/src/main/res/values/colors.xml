@@ -9,11 +9,11 @@
     <color name="primary_light_purple">#7E5FC7</color>
     <color name="accent_purple">#6C4AB6</color>
     
-    <!-- Fondos Gradiente Modo Claro (Marfil a Lila Suave) -->
+    <!-- Fondos Gradiente Modo Claro (Perla a Lila Profundo) -->
     <color name="bg_screen">#F8F7FC</color>
-    <color name="bg_dark_top">#FAF9FE</color>
-    <color name="bg_mid_purple">#F1EDFA</color>
-    <color name="bg_bottom_purple">#E6DFF7</color>
+    <color name="bg_dark_top">#FAF8FE</color>
+    <color name="bg_mid_purple">#EFE7FA</color>
+    <color name="bg_bottom_purple">#DFD2F4</color>
     
     <!-- Tarjetas y Trazos Modo Claro -->
     <color name="card_bg">#FFFFFF</color>
@@ -54,4 +54,19 @@
     <color name="status_pill_stroke">#40059669</color>
     <color name="status_pill_text">#047857</color>
     <color name="status_dot">#10B981</color>
+
+    <!-- Efectos Metálicos, Transparencias y Sombras (Modo Claro) -->
+    <color name="btn_metallic_top">#7B58E6</color>
+    <color name="btn_metallic_center">#5E3DC8</color>
+    <color name="btn_metallic_bottom">#4525A8</color>
+    <color name="btn_metallic_highlight">#BFA8FF</color>
+
+    <color name="btn_glass_bg">#12583CB7</color>
+    <color name="btn_glass_stroke">#40583CB7</color>
+
+    <color name="card_glass_bg">#F2FFFFFF</color>
+    <color name="card_glass_stroke">#E0D4FA</color>
+
+    <color name="shadow_purple_spot">#5043289B</color>
+    <color name="shadow_purple_ambient">#2543289B</color>
 </resources>

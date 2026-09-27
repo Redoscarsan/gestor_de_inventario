@@ -23,6 +23,8 @@
         android:layout_height="64dp"
         android:background="@color/primary_dark_purple"
         app:elevation="8dp"
+        android:outlineSpotShadowColor="@color/shadow_purple_spot"
+        android:outlineAmbientShadowColor="@color/shadow_purple_ambient"
         app:itemIconSize="28dp"
         app:itemIconTint="@color/selector_nav_bottom"
         app:itemTextColor="@color/selector_nav_bottom"

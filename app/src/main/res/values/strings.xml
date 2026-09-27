@@ -10,7 +10,7 @@
     <string name="titulo_app">Gestor de Inventario</string>
     <string name="subtitulo_app">Sistema de Control de Existencias</string>
     <string name="header_subtitle">BODEGA CENTRAL</string>
-    <string name="header_status_online">Activo</string>
+    <string name="header_status_online">Server Activo</string>
     
     <string name="seccion_resumen">Resumen General</string>
     <string name="card_total_titulo">Total Productos</string>
@@ -29,6 +29,7 @@
     <!-- Textos Pantalla Catálogo -->
     <string name="titulo_catalogo">Catálogo de Productos</string>
     <string name="hint_buscar_producto">Buscar producto</string>
+    <string name="desc_buscar_producto">Buscar producto</string>
     <string name="ejemplo_prod_nombre">Producto</string>
     <string name="ejemplo_prod_sku">Código</string>
     <string name="ejemplo_prod_stock">Stock: 0</string>

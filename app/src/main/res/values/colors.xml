@@ -29,8 +29,8 @@
     <!-- Textos en Modo Claro -->
     <color name="text_primary">#1C162E</color>
     <color name="text_secondary">#4D4464</color>
-    <color name="text_muted">#776E8E</color>
-    <color name="text_hint">#9C94B0</color>
+    <color name="text_muted">#544A6E</color>
+    <color name="text_hint">#6B6182</color>
     <color name="text_stat">#381E6E</color>
     
     <!-- Insignias / Estados Semánticos Modo Claro -->

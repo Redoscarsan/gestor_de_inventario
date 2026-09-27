@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "745472908758",
+    "project_id": "gestor-de-inventario-1851a",
+    "storage_bucket": "gestor-de-inventario-1851a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:745472908758:android:136aba00e24dc0bb405877",
+        "android_client_info": {
+          "package_name": "cl.ipvg.gestor_de_inventario"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCaLy2W4IbLn_Je17T_X5rgGrzdGby6q80"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -14,7 +14,12 @@
         <action
             android:id="@+id/action_FirstFragment_to_SecondFragment"
             app:destination="@id/SecondFragment" />
+
+        <action
+            android:id="@+id/action_FirstFragment_to_RegistrarProductoFragment"
+            app:destination="@id/RegistrarProductoFragment" />
     </fragment>
+
     <fragment
         android:id="@+id/SecondFragment"
         android:name="cl.ipvg.gestor_de_inventario.SecondFragment"
@@ -25,4 +30,16 @@
             android:id="@+id/action_SecondFragment_to_FirstFragment"
             app:destination="@id/FirstFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/RegistrarProductoFragment"
+        android:name="cl.ipvg.gestor_de_inventario.RegistrarProductoFragment"
+        android:label="@string/titulo_registrar"
+        tools:layout="@layout/fragment_registrar_producto">
+
+        <action
+            android:id="@+id/action_RegistrarProductoFragment_to_FirstFragment"
+            app:destination="@id/FirstFragment" />
+    </fragment>
+
 </navigation>

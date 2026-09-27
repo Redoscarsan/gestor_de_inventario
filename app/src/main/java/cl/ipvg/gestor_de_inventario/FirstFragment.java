@@ -35,9 +35,10 @@ public class FirstFragment extends Fragment {
                         .navigate(R.id.action_FirstFragment_to_SecondFragment)
         );
 
-        // 2. Boton Registrar Nuevo Producto
+        // 2. Boton Registrar Nuevo Producto (Navega al formulario)
         binding.btnNuevoProducto.setOnClickListener(v ->
-                Toast.makeText(getContext(), "Formulario de registro en preparación", Toast.LENGTH_SHORT).show()
+                NavHostFragment.findNavController(FirstFragment.this)
+                        .navigate(R.id.action_FirstFragment_to_RegistrarProductoFragment)
         );
     }
 

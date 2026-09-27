@@ -13,54 +13,86 @@
     tools:context=".CatalogoFragment">
 
     <!-- ========================================== -->
-    <!-- ENCABEZADO: Titulo del Catalogo             -->
+    <!-- ENCABEZADO: Título y Botón Desplegar Buscador -->
     <!-- ========================================== -->
-    <TextView
-        android:id="@+id/txtTituloCatalogo"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:fontFamily="@font/inter"
-        android:text="@string/titulo_catalogo"
-        android:textColor="@color/text_primary"
-        android:textSize="28sp"
-        android:textStyle="bold" />
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/txtTituloCatalogo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/inter"
+            android:text="@string/titulo_catalogo"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnToggleBuscar"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:minWidth="40dp"
+            android:minHeight="40dp"
+            android:padding="0dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:insetLeft="0dp"
+            android:insetRight="0dp"
+            app:icon="@drawable/ic_search"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            app:iconTint="@color/primary_purple"
+            app:backgroundTint="@color/card_stat_bg"
+            app:cornerRadius="0dp"
+            app:elevation="0dp"
+            app:strokeColor="@color/card_stroke"
+            app:strokeWidth="1.5dp"
+            tools:ignore="VisualLintButtonSize" />
+    </LinearLayout>
 
     <!-- ========================================== -->
-    <!-- BUSCADOR SIMPLE: Recuadro con bordes rectos -->
+    <!-- BUSCADOR DESPLEGABLE: Recuadro compacto    -->
     <!-- ========================================== -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardBuscador"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="6dp"
+        android:visibility="gone"
         app:cardBackgroundColor="@color/card_bg"
-        app:cardCornerRadius="8dp"
-        app:cardElevation="4dp"
+        app:cardCornerRadius="0dp"
+        app:cardElevation="2dp"
         app:strokeColor="@color/card_stroke"
-        app:strokeWidth="2dp">
+        app:strokeWidth="1.5dp">
 
         <EditText
             android:id="@+id/editBuscarProducto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="52dp"
+            android:minHeight="44dp"
             android:background="@android:color/transparent"
             android:drawableStart="@drawable/ic_search"
-            android:drawablePadding="12dp"
+            android:drawablePadding="10dp"
             android:drawableTint="@color/text_muted"
             android:fontFamily="@font/inter"
             android:hint="@string/hint_buscar_producto"
             android:importantForAutofill="no"
             android:inputType="text"
             android:maxLines="1"
-            android:paddingStart="16dp"
-            android:paddingTop="12dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="12dp"
+            android:paddingStart="12dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="8dp"
             android:textColor="@color/text_primary"
             android:textColorHint="@color/text_hint"
-            android:textSize="16sp"
+            android:textSize="15sp"
             tools:ignore="VisualLintTextFieldSize" />
     </com.google.android.material.card.MaterialCardView>
 
@@ -70,8 +102,8 @@
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="12dp"
         android:layout_weight="1">
 
         <androidx.recyclerview.widget.RecyclerView
@@ -102,22 +134,22 @@
         android:id="@+id/btnVolverMenu"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="58dp"
+        android:minHeight="54dp"
         android:layout_gravity="center_horizontal"
         android:fontFamily="@font/inter"
         android:text="@string/btn_volver_menu"
         android:textColor="@color/white"
-        android:textSize="16sp"
+        android:textSize="15sp"
         android:textStyle="bold"
         app:icon="@drawable/ic_nav_home"
         app:iconGravity="textStart"
         app:iconPadding="10dp"
         app:iconTint="@color/white"
         app:backgroundTint="@color/btn_primary_bg"
-        app:cornerRadius="8dp"
-        app:elevation="6dp"
+        app:cornerRadius="0dp"
+        app:elevation="4dp"
         app:strokeColor="@color/btn_stroke"
-        app:strokeWidth="2dp"
+        app:strokeWidth="1.5dp"
         tools:ignore="VisualLintButtonSize" />
 
 </LinearLayout>

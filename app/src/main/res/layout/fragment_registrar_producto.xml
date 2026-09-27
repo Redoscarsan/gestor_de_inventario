@@ -32,7 +32,8 @@
             android:textStyle="bold" />
 
         <!-- ========================================== -->
-        <!-- FORMULARIO: Tarjeta delineada              -->
+        <!-- ========================================== -->
+        <!-- FORMULARIO: Tarjeta cuadrada               -->
         <!-- ========================================== -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardZonaFormulario"
@@ -40,7 +41,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
             app:cardBackgroundColor="@color/card_bg"
-            app:cardCornerRadius="8dp"
+            app:cardCornerRadius="0dp"
             app:cardElevation="4dp"
             app:strokeColor="@color/card_stroke"
             app:strokeWidth="2dp">
@@ -68,7 +69,7 @@
                     android:layout_marginTop="6dp"
                     android:layout_marginBottom="14dp"
                     app:cardBackgroundColor="@color/card_stat_bg"
-                    app:cardCornerRadius="8dp"
+                    app:cardCornerRadius="0dp"
                     app:cardElevation="0dp"
                     app:strokeColor="@color/card_stroke"
                     app:strokeWidth="1.5dp">
@@ -111,7 +112,7 @@
                     android:layout_marginTop="6dp"
                     android:layout_marginBottom="14dp"
                     app:cardBackgroundColor="@color/card_stat_bg"
-                    app:cardCornerRadius="8dp"
+                    app:cardCornerRadius="0dp"
                     app:cardElevation="0dp"
                     app:strokeColor="@color/card_stroke"
                     app:strokeWidth="1.5dp">
@@ -167,7 +168,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             app:cardBackgroundColor="@color/card_stat_bg"
-                            app:cardCornerRadius="8dp"
+                            app:cardCornerRadius="0dp"
                             app:cardElevation="0dp"
                             app:strokeColor="@color/card_stroke"
                             app:strokeWidth="1.5dp">
@@ -217,7 +218,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             app:cardBackgroundColor="@color/card_stat_bg"
-                            app:cardCornerRadius="8dp"
+                            app:cardCornerRadius="0dp"
                             app:cardElevation="0dp"
                             app:strokeColor="@color/card_stroke"
                             app:strokeWidth="1.5dp">
@@ -264,12 +265,12 @@
             android:layout_marginTop="24dp"
             android:orientation="vertical">
 
-            <!-- Boton Guardar (Llamativo y con sombra) -->
+            <!-- Botón Guardar (Prioritario, más alto y llamativo) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnGuardarProducto"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="58dp"
+                android:minHeight="68dp"
                 android:layout_gravity="center_horizontal"
                 android:fontFamily="@font/inter"
                 android:text="@string/btn_guardar_producto"
@@ -281,30 +282,30 @@
                 app:iconPadding="10dp"
                 app:iconTint="@color/white"
                 app:backgroundTint="@color/btn_primary_bg"
-                app:cornerRadius="8dp"
+                app:cornerRadius="0dp"
                 app:elevation="6dp"
                 app:strokeColor="@color/btn_stroke"
                 app:strokeWidth="2dp"
                 tools:ignore="VisualLintButtonSize" />
 
-            <!-- Boton Cancelar (Con sombra y borde blanco) -->
+            <!-- Botón Cancelar (Secundario, casi transparente) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCancelarRegistro"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="58dp"
+                android:minHeight="52dp"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="12dp"
                 android:fontFamily="@font/inter"
                 android:text="@string/btn_cancelar"
-                android:textColor="@color/white"
-                android:textSize="16sp"
+                android:textColor="@color/text_muted"
+                android:textSize="15sp"
                 android:textStyle="bold"
-                app:backgroundTint="@color/btn_secondary_bg"
-                app:cornerRadius="8dp"
-                app:elevation="4dp"
-                app:strokeColor="@color/btn_stroke"
-                app:strokeWidth="2dp"
+                app:backgroundTint="@android:color/transparent"
+                app:cornerRadius="0dp"
+                app:elevation="0dp"
+                app:strokeColor="@color/card_stroke"
+                app:strokeWidth="1.5dp"
                 tools:ignore="VisualLintButtonSize" />
         </LinearLayout>
 

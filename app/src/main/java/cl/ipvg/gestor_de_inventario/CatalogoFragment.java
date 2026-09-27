@@ -54,6 +54,17 @@ public class CatalogoFragment extends Fragment {
         binding.rvProductos.setLayoutManager(new LinearLayoutManager(getContext()));
         binding.rvProductos.setAdapter(adapter);
 
+        // Botón para desplegar u ocultar el buscador
+        binding.btnToggleBuscar.setOnClickListener(v -> {
+            if (binding.cardBuscador.getVisibility() == View.VISIBLE) {
+                binding.cardBuscador.setVisibility(View.GONE);
+                binding.editBuscarProducto.setText("");
+            } else {
+                binding.cardBuscador.setVisibility(View.VISIBLE);
+                binding.editBuscarProducto.requestFocus();
+            }
+        });
+
         // Buscador interactivo en tiempo real por nombre o código
         binding.editBuscarProducto.addTextChangedListener(new TextWatcher() {
             @Override

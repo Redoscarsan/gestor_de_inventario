@@ -34,13 +34,16 @@
         <!-- ========================================== -->
         <!-- Información del Producto                   -->
         <!-- ========================================== -->
+        <!-- ========================================== -->
+        <!-- Información del Producto (Cuadrada)        -->
+        <!-- ========================================== -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardFichaProducto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
             app:cardBackgroundColor="@color/card_bg"
-            app:cardCornerRadius="8dp"
+            app:cardCornerRadius="0dp"
             app:cardElevation="4dp"
             app:strokeColor="@color/card_stroke"
             app:strokeWidth="2dp">
@@ -86,7 +89,7 @@
         </com.google.android.material.card.MaterialCardView>
 
         <!-- ========================================== -->
-        <!-- Control y Ajuste de Stock                  -->
+        <!-- Control y Ajuste de Stock (Cuadrada)       -->
         <!-- ========================================== -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardAjusteStock"
@@ -94,7 +97,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             app:cardBackgroundColor="@color/card_bg"
-            app:cardCornerRadius="8dp"
+            app:cardCornerRadius="0dp"
             app:cardElevation="4dp"
             app:strokeColor="@color/card_stroke"
             app:strokeWidth="2dp">
@@ -122,13 +125,13 @@
                     android:gravity="center"
                     android:orientation="horizontal">
 
-                    <!-- Boton Restar Stock -->
+                    <!-- Botón Restar Stock (Casi transparente, cuadrado) -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnRestarStock"
-                        android:layout_width="58dp"
-                        android:layout_height="58dp"
-                        android:minWidth="58dp"
-                        android:minHeight="58dp"
+                        android:layout_width="54dp"
+                        android:layout_height="54dp"
+                        android:minWidth="54dp"
+                        android:minHeight="54dp"
                         android:padding="0dp"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
@@ -137,14 +140,14 @@
                         android:contentDescription="@string/desc_restar_stock"
                         android:fontFamily="@font/inter"
                         android:text="@string/simbolo_restar"
-                        android:textColor="@color/white"
-                        android:textSize="24sp"
+                        android:textColor="@color/primary_purple"
+                        android:textSize="26sp"
                         android:textStyle="bold"
-                        app:backgroundTint="@color/btn_counter_bg"
-                        app:cornerRadius="8dp"
-                        app:elevation="4dp"
-                        app:strokeColor="@color/btn_stroke"
-                        app:strokeWidth="2dp"
+                        app:backgroundTint="@android:color/transparent"
+                        app:cornerRadius="0dp"
+                        app:elevation="0dp"
+                        app:strokeColor="@color/primary_purple"
+                        app:strokeWidth="1.5dp"
                         tools:ignore="VisualLintButtonSize" />
 
                     <!-- Contador de Stock Central -->
@@ -178,13 +181,13 @@
                             android:textSize="13sp" />
                     </LinearLayout>
 
-                    <!-- Boton Sumar Stock -->
+                    <!-- Botón Sumar Stock (Casi transparente, cuadrado) -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSumarStock"
-                        android:layout_width="58dp"
-                        android:layout_height="58dp"
-                        android:minWidth="58dp"
-                        android:minHeight="58dp"
+                        android:layout_width="54dp"
+                        android:layout_height="54dp"
+                        android:minWidth="54dp"
+                        android:minHeight="54dp"
                         android:padding="0dp"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
@@ -193,19 +196,19 @@
                         android:contentDescription="@string/desc_sumar_stock"
                         android:fontFamily="@font/inter"
                         android:text="@string/simbolo_sumar"
-                        android:textColor="@color/white"
+                        android:textColor="@color/primary_purple"
                         android:textSize="24sp"
                         android:textStyle="bold"
-                        app:backgroundTint="@color/btn_counter_bg"
-                        app:cornerRadius="8dp"
-                        app:elevation="4dp"
-                        app:strokeColor="@color/btn_stroke"
-                        app:strokeWidth="2dp"
+                        app:backgroundTint="@android:color/transparent"
+                        app:cornerRadius="0dp"
+                        app:elevation="0dp"
+                        app:strokeColor="@color/primary_purple"
+                        app:strokeWidth="1.5dp"
                         tools:ignore="VisualLintButtonSize" />
 
                 </LinearLayout>
 
-                <!-- Estado del Stock en Recuadro -->
+                <!-- Estado del Stock en Recuadro Recto -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardBadgeEstado"
                     android:layout_width="wrap_content"
@@ -213,7 +216,7 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="16dp"
                     app:cardBackgroundColor="@color/card_stat_bg"
-                    app:cardCornerRadius="6dp"
+                    app:cardCornerRadius="0dp"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/card_stroke"
                     app:strokeWidth="1.5dp">
@@ -251,63 +254,68 @@
             android:layout_marginTop="24dp"
             android:orientation="vertical">
 
-            <!-- Botón Guardar Cambios -->
+            <!-- Botón Guardar Cambios (Prioritario, más alto con icono +) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnGuardarCambios"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="58dp"
+                android:minHeight="68dp"
                 android:layout_gravity="center_horizontal"
                 android:fontFamily="@font/inter"
                 android:text="@string/btn_guardar_cambios"
                 android:textColor="@color/white"
                 android:textSize="16sp"
                 android:textStyle="bold"
+                app:icon="@drawable/ic_nav_add"
+                app:iconGravity="textStart"
+                app:iconPadding="10dp"
+                app:iconTint="@color/white"
                 app:backgroundTint="@color/btn_primary_bg"
-                app:cornerRadius="8dp"
+                app:cornerRadius="0dp"
                 app:elevation="6dp"
                 app:strokeColor="@color/btn_stroke"
                 app:strokeWidth="2dp"
                 tools:ignore="VisualLintButtonSize" />
 
-            <!-- Boton Eliminar Producto (Estilo de advertencia/destructivo) -->
+            <!-- Botón Eliminar Producto (Secundario destructivo, casi transparente) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnEliminarProducto"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="58dp"
+                android:minHeight="52dp"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="12dp"
                 android:fontFamily="@font/inter"
                 android:text="@string/btn_eliminar_producto"
                 android:textColor="@color/badge_danger_text"
-                android:textSize="16sp"
+                android:textSize="15sp"
                 android:textStyle="bold"
                 app:icon="@drawable/ic_trash"
                 app:iconGravity="textStart"
                 app:iconPadding="10dp"
                 app:iconTint="@color/badge_danger_text"
-                app:backgroundTint="@color/badge_danger_bg"
-                app:cornerRadius="8dp"
-                app:elevation="2dp"
+                app:backgroundTint="@android:color/transparent"
+                app:cornerRadius="0dp"
+                app:elevation="0dp"
                 app:strokeColor="@color/badge_danger_stroke"
                 app:strokeWidth="1.5dp"
                 tools:ignore="VisualLintButtonSize" />
 
-            <!-- Boton Volver al Catalogo -->
+            <!-- Botón Volver al Catálogo -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnVolverCatalogo"
                 style="@style/Widget.MaterialComponents.Button.TextButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="50dp"
+                android:minHeight="48dp"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="4dp"
                 android:fontFamily="@font/inter"
                 android:text="@string/btn_volver_catalogo"
                 android:textColor="@color/text_muted"
-                android:textSize="15sp"
+                android:textSize="14sp"
                 android:textStyle="bold"
+                app:cornerRadius="0dp"
                 tools:ignore="VisualLintButtonSize" />
         </LinearLayout>
 

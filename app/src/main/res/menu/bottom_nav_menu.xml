@@ -2,14 +2,14 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item
-        android:id="@+id/FirstFragment"
+        android:id="@+id/ResumenFragment"
         android:icon="@drawable/ic_nav_home"
-        android:title="@string/first_fragment_label" />
+        android:title="@string/resumen_nav_label" />
 
     <item
-        android:id="@+id/SecondFragment"
+        android:id="@+id/CatalogoFragment"
         android:icon="@drawable/ic_nav_inventory"
-        android:title="@string/second_fragment_label" />
+        android:title="@string/catalogo_nav_label" />
 
     <item
         android:id="@+id/RegistrarProductoFragment"

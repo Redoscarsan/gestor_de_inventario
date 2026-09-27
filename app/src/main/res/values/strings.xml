@@ -1,16 +1,16 @@
 <resources>
     <string name="app_name">Gestor de Inventario</string>
-    <string name="action_settings">Configuración</string>
     
-    <string name="first_fragment_label">Inicio</string>
-    <string name="second_fragment_label">Inventario</string>
+    <string name="resumen_nav_label">Inicio</string>
+    <string name="catalogo_nav_label">Inventario</string>
     <string name="registrar_nav_label">Registrar</string>
-    <string name="next">Ver Inventario</string>
-    <string name="previous">VOLVER AL MENÚ</string>
+    <string name="btn_volver_menu">VOLVER AL MENÚ</string>
 
     <!-- Textos Menú Principal -->
     <string name="titulo_app">Gestor de Inventario</string>
     <string name="subtitulo_app">Sistema de Control de Existencias</string>
+    <string name="header_subtitle">BODEGA CENTRAL</string>
+    <string name="header_status_online">Activo</string>
     
     <string name="seccion_resumen">Resumen General</string>
     <string name="card_total_titulo">Total Productos</string>
@@ -34,6 +34,7 @@
     <string name="ejemplo_prod_stock">Stock: 0</string>
     <string name="ejemplo_prod_precio">$ 0</string>
     <string name="texto_sin_productos">No hay productos registrados</string>
+    <string name="texto_sin_resultados">No se encontraron productos coincidentes</string>
     <!-- Textos Formulario Registrar Producto -->
     <string name="titulo_registrar">Registrar Producto</string>
     <string name="label_nombre_producto">Nombre del Producto</string>
@@ -48,6 +49,13 @@
     <string name="btn_cancelar">CANCELAR</string>
     <string name="msg_producto_guardado">Producto registrado con éxito</string>
     <string name="msg_campos_obligatorios">Por favor complete todos los campos</string>
+    <string name="msg_stock_invalido">El stock inicial no puede ser negativo</string>
+    <string name="msg_codigo_duplicado">Ya existe un producto con este código</string>
+    <string name="msg_precio_invalido">Por favor ingrese un precio válido</string>
+    <string name="msg_stock_minimo_cero">El stock no puede ser menor a 0</string>
+    <string name="detalle_no_encontrado">Producto no encontrado</string>
+    <string name="placeholder_guiones">---</string>
+    <string name="err_campo_requerido">Campo obligatorio</string>
 
     <!-- Textos Pantalla Detalle y Ajuste de Stock -->
     <string name="titulo_detalle">Detalle del Producto</string>
@@ -55,8 +63,12 @@
     <string name="seccion_control_stock">Control de Existencias</string>
     <string name="label_unidades_bodega">Unidades disponibles</string>
     <string name="estado_disponible">Estado: Stock Disponible</string>
+    <string name="estado_critico">Estado: Stock Bajo (Crítico)</string>
+    <string name="estado_agotado">Estado: Producto Agotado</string>
     <string name="simbolo_restar">-</string>
     <string name="simbolo_sumar">+</string>
+    <string name="desc_restar_stock">Disminuir stock en una unidad</string>
+    <string name="desc_sumar_stock">Aumentar stock en una unidad</string>
     <string name="ejemplo_contador_stock">12</string>
     <string name="btn_guardar_cambios">GUARDAR CAMBIOS</string>
     <string name="btn_eliminar_producto">ELIMINAR PRODUCTO</string>

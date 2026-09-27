@@ -38,7 +38,25 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
         Producto p = listaProductos.get(position);
         holder.binding.txtItemNombre.setText(p.getNombre());
         holder.binding.txtItemSku.setText(p.getCodigo());
-        holder.binding.txtItemStock.setText("Stock: " + p.getStock() + " u.");
+        
+        android.content.Context ctx = holder.itemView.getContext();
+        if (p.getStock() == 0) {
+            holder.binding.txtItemStock.setText("Agotado (0 u.)");
+            holder.binding.cardStockBadge.setCardBackgroundColor(androidx.core.content.ContextCompat.getColor(ctx, R.color.badge_danger_bg));
+            holder.binding.cardStockBadge.setStrokeColor(androidx.core.content.ContextCompat.getColor(ctx, R.color.badge_danger_stroke));
+            holder.binding.txtItemStock.setTextColor(androidx.core.content.ContextCompat.getColor(ctx, R.color.badge_danger_text));
+        } else if (p.getStock() <= 3) {
+            holder.binding.txtItemStock.setText("Bajo (" + p.getStock() + " u.)");
+            holder.binding.cardStockBadge.setCardBackgroundColor(androidx.core.content.ContextCompat.getColor(ctx, R.color.badge_warning_bg));
+            holder.binding.cardStockBadge.setStrokeColor(androidx.core.content.ContextCompat.getColor(ctx, R.color.badge_warning_stroke));
+            holder.binding.txtItemStock.setTextColor(androidx.core.content.ContextCompat.getColor(ctx, R.color.badge_warning_text));
+        } else {
+            holder.binding.txtItemStock.setText("Stock: " + p.getStock() + " u.");
+            holder.binding.cardStockBadge.setCardBackgroundColor(androidx.core.content.ContextCompat.getColor(ctx, R.color.badge_success_bg));
+            holder.binding.cardStockBadge.setStrokeColor(androidx.core.content.ContextCompat.getColor(ctx, R.color.badge_success_stroke));
+            holder.binding.txtItemStock.setTextColor(androidx.core.content.ContextCompat.getColor(ctx, R.color.badge_success_text));
+        }
+        
         holder.binding.txtItemPrecio.setText(p.getPrecio());
 
         holder.itemView.setOnClickListener(v -> {
@@ -46,6 +64,12 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
                 listener.onItemClick(p);
             }
         });
+    }
+
+    public void actualizarLista(List<Producto> nuevaLista) {
+        this.listaProductos.clear();
+        this.listaProductos.addAll(nuevaLista);
+        notifyDataSetChanged();
     }
 
     @Override

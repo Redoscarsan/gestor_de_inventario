@@ -3,25 +3,55 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     
-    <!-- Paleta Púrpura Gestor de Inventario -->
+    <!-- Paleta Púrpura Modo Claro -->
     <color name="primary_purple">#583CB7</color>
     <color name="primary_dark_purple">#43289B</color>
-    <color name="primary_light_purple">#8F73E3</color>
-    <color name="accent_purple">#9B81EB</color>
+    <color name="primary_light_purple">#7E5FC7</color>
+    <color name="accent_purple">#6C4AB6</color>
     
-    <!-- Fondos Púrpura -->
-    <color name="bg_screen">#7557D0</color>
-    <color name="card_bg">#583CB7</color>
-    <color name="card_stroke">#9177E2</color>
+    <!-- Fondos Gradiente Modo Claro (Marfil a Lila Suave) -->
+    <color name="bg_screen">#F8F7FC</color>
+    <color name="bg_dark_top">#FAF9FE</color>
+    <color name="bg_mid_purple">#F1EDFA</color>
+    <color name="bg_bottom_purple">#E6DFF7</color>
     
-    <!-- Textos en Blanco -->
-    <color name="text_primary">#FFFFFF</color>
-    <color name="text_secondary">#FFFFFF</color>
-    <color name="text_muted">#FFFFFF</color>
+    <!-- Tarjetas y Trazos Modo Claro -->
+    <color name="card_bg">#FFFFFF</color>
+    <color name="card_stroke">#DDD4F2</color>
+    <color name="card_stat_bg">#F4F0FD</color>
     
-    <!-- Insignias / Estados -->
-    <color name="badge_warning_bg">#43289B</color>
-    <color name="badge_warning_text">#FFFFFF</color>
-    <color name="badge_success_bg">#583CB7</color>
-    <color name="badge_success_text">#FFFFFF</color>
+    <!-- Botones Modo Claro -->
+    <color name="btn_primary_bg">#5E3DC8</color>
+    <color name="btn_secondary_bg">#7252DE</color>
+    <color name="btn_stroke">#DDD4F2</color>
+    <color name="btn_counter_bg">#855CF8</color>
+    
+    <!-- Textos en Modo Claro -->
+    <color name="text_primary">#1C162E</color>
+    <color name="text_secondary">#4D4464</color>
+    <color name="text_muted">#776E8E</color>
+    <color name="text_hint">#9C94B0</color>
+    <color name="text_stat">#381E6E</color>
+    
+    <!-- Insignias / Estados Semánticos Modo Claro -->
+    <color name="badge_success_bg">#DCFCE7</color>
+    <color name="badge_success_stroke">#86EFAC</color>
+    <color name="badge_success_text">#166534</color>
+
+    <color name="badge_warning_bg">#FEF3C7</color>
+    <color name="badge_warning_stroke">#FCD34D</color>
+    <color name="badge_warning_text">#92400E</color>
+
+    <color name="badge_danger_bg">#FEE2E2</color>
+    <color name="badge_danger_stroke">#FCA5A5</color>
+    <color name="badge_danger_text">#991B1B</color>
+
+    <!-- Glassmorphism y Cabecera Modo Claro -->
+    <color name="glass_surface_bg">#18583CB7</color>
+    <color name="glass_surface_stroke">#33583CB7</color>
+    <color name="glass_icon_tint">#583CB7</color>
+    <color name="status_pill_bg">#1810B981</color>
+    <color name="status_pill_stroke">#40059669</color>
+    <color name="status_pill_text">#047857</color>
+    <color name="status_dot">#10B981</color>
 </resources>

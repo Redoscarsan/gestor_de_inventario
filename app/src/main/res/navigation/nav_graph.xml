@@ -3,35 +3,35 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/FirstFragment">
+    app:startDestination="@id/ResumenFragment">
 
     <fragment
-        android:id="@+id/FirstFragment"
-        android:name="cl.ipvg.gestor_de_inventario.FirstFragment"
-        android:label="@string/first_fragment_label"
-        tools:layout="@layout/fragment_first">
+        android:id="@+id/ResumenFragment"
+        android:name="cl.ipvg.gestor_de_inventario.ResumenFragment"
+        android:label="@string/resumen_nav_label"
+        tools:layout="@layout/fragment_resumen">
 
         <action
-            android:id="@+id/action_FirstFragment_to_SecondFragment"
-            app:destination="@id/SecondFragment" />
+            android:id="@+id/action_ResumenFragment_to_CatalogoFragment"
+            app:destination="@id/CatalogoFragment" />
 
         <action
-            android:id="@+id/action_FirstFragment_to_RegistrarProductoFragment"
+            android:id="@+id/action_ResumenFragment_to_RegistrarProductoFragment"
             app:destination="@id/RegistrarProductoFragment" />
     </fragment>
 
     <fragment
-        android:id="@+id/SecondFragment"
-        android:name="cl.ipvg.gestor_de_inventario.SecondFragment"
-        android:label="@string/second_fragment_label"
-        tools:layout="@layout/fragment_second">
+        android:id="@+id/CatalogoFragment"
+        android:name="cl.ipvg.gestor_de_inventario.CatalogoFragment"
+        android:label="@string/catalogo_nav_label"
+        tools:layout="@layout/fragment_catalogo">
 
         <action
-            android:id="@+id/action_SecondFragment_to_FirstFragment"
-            app:destination="@id/FirstFragment" />
+            android:id="@+id/action_CatalogoFragment_to_ResumenFragment"
+            app:destination="@id/ResumenFragment" />
 
         <action
-            android:id="@+id/action_SecondFragment_to_DetalleProductoFragment"
+            android:id="@+id/action_CatalogoFragment_to_DetalleProductoFragment"
             app:destination="@id/DetalleProductoFragment" />
     </fragment>
 
@@ -42,8 +42,13 @@
         tools:layout="@layout/fragment_registrar_producto">
 
         <action
-            android:id="@+id/action_RegistrarProductoFragment_to_FirstFragment"
-            app:destination="@id/FirstFragment" />
+            android:id="@+id/action_RegistrarProductoFragment_to_ResumenFragment"
+            app:destination="@id/ResumenFragment" />
+
+        <action
+            android:id="@+id/action_RegistrarProductoFragment_to_CatalogoFragment"
+            app:destination="@id/CatalogoFragment"
+            app:popUpTo="@id/ResumenFragment" />
     </fragment>
 
     <fragment
@@ -53,8 +58,8 @@
         tools:layout="@layout/fragment_detalle_producto">
 
         <action
-            android:id="@+id/action_DetalleProductoFragment_to_SecondFragment"
-            app:destination="@id/SecondFragment" />
+            android:id="@+id/action_DetalleProductoFragment_to_CatalogoFragment"
+            app:destination="@id/CatalogoFragment" />
     </fragment>
 
 </navigation>

@@ -29,27 +29,97 @@ public class RegistrarProductoFragment extends Fragment {
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // Boton Guardar Producto
+        // Botón Guardar Producto
         binding.btnGuardarProducto.setOnClickListener(v -> {
-            String nombre = binding.editNombreProducto.getText().toString().trim();
-            String codigo = binding.editCodigoProducto.getText().toString().trim();
-            String stock = binding.editStockProducto.getText().toString().trim();
-            String precio = binding.editPrecioProducto.getText().toString().trim();
+            // Limpiar errores previos
+            binding.editNombreProducto.setError(null);
+            binding.editCodigoProducto.setError(null);
+            binding.editStockProducto.setError(null);
+            binding.editPrecioProducto.setError(null);
 
-            if (nombre.isEmpty() || codigo.isEmpty() || stock.isEmpty() || precio.isEmpty()) {
-                Toast.makeText(getContext(), R.string.msg_campos_obligatorios, Toast.LENGTH_SHORT).show();
-            } else {
-                Toast.makeText(getContext(), R.string.msg_producto_guardado, Toast.LENGTH_SHORT).show();
-                // Regresar al menu principal tras guardar
-                NavHostFragment.findNavController(RegistrarProductoFragment.this)
-                        .navigate(R.id.action_RegistrarProductoFragment_to_FirstFragment);
+            String nombre = binding.editNombreProducto.getText().toString().trim();
+            String codigo = binding.editCodigoProducto.getText().toString().trim().toUpperCase(java.util.Locale.ROOT);
+            String stockStr = binding.editStockProducto.getText().toString().trim();
+            String precioStr = binding.editPrecioProducto.getText().toString().trim();
+
+            boolean hayError = false;
+
+            if (nombre.isEmpty()) {
+                binding.editNombreProducto.setError(getString(R.string.err_campo_requerido));
+                hayError = true;
             }
+
+            if (codigo.isEmpty()) {
+                binding.editCodigoProducto.setError(getString(R.string.err_campo_requerido));
+                hayError = true;
+            } else if (InventarioRepositorio.getInstancia().obtenerPorCodigo(codigo) != null) {
+                binding.editCodigoProducto.setError(getString(R.string.msg_codigo_duplicado));
+                hayError = true;
+            }
+
+            int stock = 0;
+            if (stockStr.isEmpty()) {
+                binding.editStockProducto.setError(getString(R.string.err_campo_requerido));
+                hayError = true;
+            } else {
+                try {
+                    stock = Integer.parseInt(stockStr);
+                    if (stock < 0) {
+                        binding.editStockProducto.setError(getString(R.string.msg_stock_invalido));
+                        hayError = true;
+                    }
+                } catch (NumberFormatException e) {
+                    binding.editStockProducto.setError(getString(R.string.msg_stock_invalido));
+                    hayError = true;
+                }
+            }
+
+            long precioValor = 0;
+            if (precioStr.isEmpty()) {
+                binding.editPrecioProducto.setError(getString(R.string.err_campo_requerido));
+                hayError = true;
+            } else {
+                String precioLimpio = precioStr.replace("$", "").trim();
+                if (precioLimpio.isEmpty() || !precioLimpio.matches("^[0-9]+(?:\\.[0-9]+)*$")) {
+                    binding.editPrecioProducto.setError(getString(R.string.msg_precio_invalido));
+                    hayError = true;
+                } else {
+                    try {
+                        precioValor = Long.parseLong(precioLimpio.replace(".", ""));
+                        if (precioValor <= 0) {
+                            binding.editPrecioProducto.setError(getString(R.string.msg_precio_invalido));
+                            hayError = true;
+                        }
+                    } catch (NumberFormatException e) {
+                        binding.editPrecioProducto.setError(getString(R.string.msg_precio_invalido));
+                        hayError = true;
+                    }
+                }
+            }
+
+            if (hayError) {
+                return;
+            }
+
+            // Formato chileno CLP entero con separador de miles: $ 12.990
+            String precioFormateado = String.format(java.util.Locale.GERMANY, "$ %,d", precioValor);
+
+            // Agregar a la memoria en el repositorio
+            InventarioRepositorio.getInstancia().agregarProducto(
+                    new Producto(nombre, codigo, stock, precioFormateado)
+            );
+
+            Toast.makeText(getContext(), R.string.msg_producto_guardado, Toast.LENGTH_SHORT).show();
+
+            // Navegar directamente al catálogo para mostrar el nuevo producto en la lista
+            NavHostFragment.findNavController(RegistrarProductoFragment.this)
+                    .navigate(R.id.action_RegistrarProductoFragment_to_CatalogoFragment);
         });
 
         // Boton Cancelar (Regresar al menu principal)
         binding.btnCancelarRegistro.setOnClickListener(v ->
                 NavHostFragment.findNavController(RegistrarProductoFragment.this)
-                        .navigate(R.id.action_RegistrarProductoFragment_to_FirstFragment)
+                        .navigate(R.id.action_RegistrarProductoFragment_to_ResumenFragment)
         );
     }
 

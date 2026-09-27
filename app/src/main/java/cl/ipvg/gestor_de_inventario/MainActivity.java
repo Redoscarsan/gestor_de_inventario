@@ -45,35 +45,35 @@ public class MainActivity extends AppCompatActivity {
         if (navHostFragment != null) {
             NavController navController = navHostFragment.getNavController();
 
-            // Los 3 destinos principales en la barra superior
+            // Destinos principales para la barra superior y navegación
             appBarConfiguration = new AppBarConfiguration.Builder(
-                    R.id.FirstFragment,
-                    R.id.SecondFragment,
+                    R.id.ResumenFragment,
+                    R.id.CatalogoFragment,
                     R.id.RegistrarProductoFragment
             ).build();
             NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
 
-            // Conectar el menú inferior estilo Spotify
+            // Conectar la barra de navegación inferior
             NavigationUI.setupWithNavController(binding.contentMain.bottomNavigation, navController);
         }
     }
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        // Inflate the menu; this adds items to the action bar if it is present.
         getMenuInflater().inflate(R.menu.menu_main, menu);
         return true;
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        // Handle action bar item clicks here. The action bar will
-        // automatically handle clicks on the Home/Up button, so long
-        // as you specify a parent activity in AndroidManifest.xml.
         int id = item.getItemId();
-
-        //noinspection SimplifiableIfStatement
-        if (id == R.id.action_settings) {
+        if (id == R.id.action_toggle_theme) {
+            int currentNightMode = getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK;
+            if (currentNightMode == android.content.res.Configuration.UI_MODE_NIGHT_YES) {
+                androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO);
+            } else {
+                androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES);
+            }
             return true;
         }
 

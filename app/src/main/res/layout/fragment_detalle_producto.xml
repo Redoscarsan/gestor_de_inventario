@@ -27,12 +27,12 @@
             android:layout_gravity="center_horizontal"
             android:fontFamily="@font/inter"
             android:text="@string/titulo_detalle"
-            android:textColor="@color/white"
+            android:textColor="@color/text_primary"
             android:textSize="28sp"
             android:textStyle="bold" />
 
         <!-- ========================================== -->
-        <!-- TARJETA 1: Ficha del Producto              -->
+        <!-- Información del Producto                   -->
         <!-- ========================================== -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardFichaProducto"
@@ -57,7 +57,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/inter"
                     android:text="@string/ejemplo_prod_nombre"
-                    android:textColor="@color/white"
+                    android:textColor="@color/text_primary"
                     android:textSize="24sp"
                     android:textStyle="bold" />
 
@@ -68,7 +68,7 @@
                     android:layout_marginTop="4dp"
                     android:fontFamily="@font/inter"
                     android:text="@string/ejemplo_prod_sku"
-                    android:textColor="#B3FFFFFF"
+                    android:textColor="@color/text_muted"
                     android:textSize="15sp" />
 
                 <TextView
@@ -78,7 +78,7 @@
                     android:layout_marginTop="8dp"
                     android:fontFamily="@font/inter"
                     android:text="@string/ejemplo_prod_precio"
-                    android:textColor="@color/white"
+                    android:textColor="@color/text_primary"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -86,7 +86,7 @@
         </com.google.android.material.card.MaterialCardView>
 
         <!-- ========================================== -->
-        <!-- TARJETA 2: Control y Ajuste de Stock       -->
+        <!-- Control y Ajuste de Stock                  -->
         <!-- ========================================== -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardAjusteStock"
@@ -111,7 +111,7 @@
                     android:layout_marginBottom="14dp"
                     android:fontFamily="@font/inter"
                     android:text="@string/seccion_control_stock"
-                    android:textColor="@color/white"
+                    android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -134,15 +134,16 @@
                         android:insetBottom="0dp"
                         android:insetLeft="0dp"
                         android:insetRight="0dp"
+                        android:contentDescription="@string/desc_restar_stock"
                         android:fontFamily="@font/inter"
                         android:text="@string/simbolo_restar"
                         android:textColor="@color/white"
                         android:textSize="24sp"
                         android:textStyle="bold"
-                        app:backgroundTint="@color/primary_dark_purple"
+                        app:backgroundTint="@color/btn_counter_bg"
                         app:cornerRadius="8dp"
                         app:elevation="4dp"
-                        app:strokeColor="@color/white"
+                        app:strokeColor="@color/btn_stroke"
                         app:strokeWidth="2dp"
                         tools:ignore="VisualLintButtonSize" />
 
@@ -163,7 +164,7 @@
                             android:fontFamily="@font/inter"
                             android:text="@string/ejemplo_contador_stock"
                             tools:text="12"
-                            android:textColor="@color/white"
+                            android:textColor="@color/text_primary"
                             android:textSize="36sp"
                             android:textStyle="bold" />
 
@@ -173,7 +174,7 @@
                             android:layout_marginTop="2dp"
                             android:fontFamily="@font/inter"
                             android:text="@string/label_unidades_bodega"
-                            android:textColor="@color/white"
+                            android:textColor="@color/text_muted"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -189,15 +190,16 @@
                         android:insetBottom="0dp"
                         android:insetLeft="0dp"
                         android:insetRight="0dp"
+                        android:contentDescription="@string/desc_sumar_stock"
                         android:fontFamily="@font/inter"
                         android:text="@string/simbolo_sumar"
                         android:textColor="@color/white"
                         android:textSize="24sp"
                         android:textStyle="bold"
-                        app:backgroundTint="@color/primary_dark_purple"
+                        app:backgroundTint="@color/btn_counter_bg"
                         app:cornerRadius="8dp"
                         app:elevation="4dp"
-                        app:strokeColor="@color/white"
+                        app:strokeColor="@color/btn_stroke"
                         app:strokeWidth="2dp"
                         tools:ignore="VisualLintButtonSize" />
 
@@ -210,7 +212,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="16dp"
-                    app:cardBackgroundColor="@color/primary_dark_purple"
+                    app:cardBackgroundColor="@color/card_stat_bg"
                     app:cardCornerRadius="6dp"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/card_stroke"
@@ -226,7 +228,7 @@
                         android:paddingEnd="14dp"
                         android:paddingBottom="6dp"
                         android:text="@string/estado_disponible"
-                        android:textColor="@color/white"
+                        android:textColor="@color/text_stat"
                         android:textSize="14sp"
                         android:textStyle="bold" />
                 </com.google.android.material.card.MaterialCardView>
@@ -249,7 +251,7 @@
             android:layout_marginTop="24dp"
             android:orientation="vertical">
 
-            <!-- Boton Guardar Cambios (Llamativo y con sombra) -->
+            <!-- Botón Guardar Cambios -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnGuardarCambios"
                 android:layout_width="match_parent"
@@ -261,14 +263,14 @@
                 android:textColor="@color/white"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                app:backgroundTint="@color/primary_dark_purple"
+                app:backgroundTint="@color/btn_primary_bg"
                 app:cornerRadius="8dp"
                 app:elevation="6dp"
-                app:strokeColor="@color/white"
+                app:strokeColor="@color/btn_stroke"
                 app:strokeWidth="2dp"
                 tools:ignore="VisualLintButtonSize" />
 
-            <!-- Boton Eliminar Producto (Con icono trash, sombra y borde blanco) -->
+            <!-- Boton Eliminar Producto (Estilo de advertencia/destructivo) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnEliminarProducto"
                 android:layout_width="match_parent"
@@ -278,18 +280,18 @@
                 android:layout_marginTop="14dp"
                 android:fontFamily="@font/inter"
                 android:text="@string/btn_eliminar_producto"
-                android:textColor="@color/white"
+                android:textColor="@color/badge_danger_text"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 app:icon="@drawable/ic_trash"
                 app:iconGravity="textStart"
                 app:iconPadding="10dp"
-                app:iconTint="@color/white"
-                app:backgroundTint="@color/card_bg"
+                app:iconTint="@color/badge_danger_text"
+                app:backgroundTint="@color/badge_danger_bg"
                 app:cornerRadius="8dp"
-                app:elevation="4dp"
-                app:strokeColor="@color/white"
-                app:strokeWidth="2dp"
+                app:elevation="2dp"
+                app:strokeColor="@color/badge_danger_stroke"
+                app:strokeWidth="1.5dp"
                 tools:ignore="VisualLintButtonSize" />
 
             <!-- Boton Volver al Catalogo -->
@@ -303,7 +305,7 @@
                 android:layout_marginTop="6dp"
                 android:fontFamily="@font/inter"
                 android:text="@string/btn_volver_catalogo"
-                android:textColor="@color/white"
+                android:textColor="@color/text_muted"
                 android:textSize="15sp"
                 android:textStyle="bold"
                 tools:ignore="VisualLintButtonSize" />

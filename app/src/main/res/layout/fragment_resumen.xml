@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:fillViewport="true"
     android:background="@drawable/bg_screen_gradient"
-    tools:context=".FirstFragment">
+    tools:context=".ResumenFragment">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -18,21 +18,88 @@
         android:paddingBottom="16dp">
 
         <!-- ========================================== -->
-        <!-- ENCABEZADO: Titulo Principal               -->
+        <!-- ENCABEZADO: Identidad y Estado             -->
         <!-- ========================================== -->
-        <TextView
-            android:id="@+id/txtTituloApp"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:id="@+id/layoutHeader"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:fontFamily="@font/inter"
-            android:text="@string/titulo_app"
-            android:textColor="@color/white"
-            android:textSize="28sp"
-            android:textStyle="bold" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="4dp">
+
+            <!-- Título e Identificador de Ubicación/Bodega -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtHeaderSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter"
+                    android:text="@string/header_subtitle"
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.06" />
+
+                <TextView
+                    android:id="@+id/txtTituloApp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter"
+                    android:text="@string/titulo_app"
+                    android:textColor="@color/text_primary"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false" />
+            </LinearLayout>
+
+            <!-- Píldora de Estado Translúcida (Glassmorphism Pill) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardStatusPill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardBackgroundColor="@color/status_pill_bg"
+                app:strokeColor="@color/status_pill_stroke"
+                app:strokeWidth="1dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp">
+
+                    <View
+                        android:layout_width="7dp"
+                        android:layout_height="7dp"
+                        android:background="@drawable/bg_status_dot"
+                        android:layout_marginEnd="6dp" />
+
+                    <TextView
+                        android:id="@+id/txtStatusPill"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/inter"
+                        android:text="@string/header_status_online"
+                        android:textColor="@color/status_pill_text"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
 
         <!-- ========================================== -->
-        <!-- ZONA 1: Cuadrado delineado para Resumen    -->
+        <!-- Resumen General                            -->
         <!-- ========================================== -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardZonaResumen"
@@ -58,7 +125,7 @@
                     android:layout_marginBottom="12dp"
                     android:fontFamily="@font/inter"
                     android:text="@string/seccion_resumen"
-                    android:textColor="@color/white"
+                    android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -75,7 +142,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginEnd="6dp"
-                        app:cardBackgroundColor="@color/primary_dark_purple"
+                        app:cardBackgroundColor="@color/card_stat_bg"
                         app:cardCornerRadius="8dp"
                         app:cardElevation="2dp"
                         app:strokeColor="@color/card_stroke"
@@ -92,7 +159,7 @@
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/inter"
                                 android:text="@string/card_total_titulo"
-                                android:textColor="@color/white"
+                                android:textColor="@color/text_stat"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
 
@@ -103,7 +170,7 @@
                                 android:layout_marginTop="6dp"
                                 android:fontFamily="@font/inter"
                                 android:text="@string/card_total_valor"
-                                android:textColor="@color/white"
+                                android:textColor="@color/text_stat"
                                 android:textSize="32sp"
                                 android:textStyle="bold" />
 
@@ -117,7 +184,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="6dp"
-                        app:cardBackgroundColor="@color/primary_dark_purple"
+                        app:cardBackgroundColor="@color/card_stat_bg"
                         app:cardCornerRadius="8dp"
                         app:cardElevation="2dp"
                         app:strokeColor="@color/card_stroke"
@@ -134,7 +201,7 @@
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/inter"
                                 android:text="@string/card_critico_titulo"
-                                android:textColor="@color/white"
+                                android:textColor="@color/text_stat"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
 
@@ -145,7 +212,7 @@
                                 android:layout_marginTop="6dp"
                                 android:fontFamily="@font/inter"
                                 android:text="@string/card_critico_valor"
-                                android:textColor="@color/white"
+                                android:textColor="@color/text_stat"
                                 android:textSize="32sp"
                                 android:textStyle="bold" />
 
@@ -156,7 +223,7 @@
         </com.google.android.material.card.MaterialCardView>
 
         <!-- ========================================== -->
-        <!-- ZONA 2: Cuadrado delineado para Acciones   -->
+        <!-- Acciones Rápidas                           -->
         <!-- ========================================== -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardZonaAcciones"
@@ -182,13 +249,13 @@
                     android:layout_marginBottom="14dp"
                     android:fontFamily="@font/inter"
                     android:text="@string/seccion_acciones"
-                    android:textColor="@color/white"
+                    android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
-                <!-- Boton Ver Catalogo (Con sombra y bordes rectos) -->
+                <!-- Botón Ver Catálogo -->
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/button_first"
+                    android:id="@+id/btnVerCatalogo"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:minHeight="58dp"
@@ -202,14 +269,14 @@
                     app:iconGravity="textStart"
                     app:iconPadding="10dp"
                     app:iconTint="@color/white"
-                    app:backgroundTint="@color/primary_dark_purple"
+                    app:backgroundTint="@color/btn_primary_bg"
                     app:cornerRadius="8dp"
                     app:elevation="6dp"
-                    app:strokeColor="@color/white"
+                    app:strokeColor="@color/btn_stroke"
                     app:strokeWidth="2dp"
                     tools:ignore="VisualLintButtonSize" />
 
-                <!-- Boton Registrar Producto (Llamativo, delineado y con sombra) -->
+                <!-- Botón Registrar Producto -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnNuevoProducto"
                     android:layout_width="match_parent"
@@ -226,10 +293,10 @@
                     app:iconGravity="textStart"
                     app:iconPadding="10dp"
                     app:iconTint="@color/white"
-                    app:backgroundTint="@color/card_bg"
+                    app:backgroundTint="@color/btn_secondary_bg"
                     app:cornerRadius="8dp"
                     app:elevation="4dp"
-                    app:strokeColor="@color/white"
+                    app:strokeColor="@color/btn_stroke"
                     app:strokeWidth="2dp"
                     tools:ignore="VisualLintButtonSize" />
 
@@ -254,7 +321,7 @@
             android:layout_marginBottom="12dp"
             android:fontFamily="@font/inter"
             android:text="@string/footer_version"
-            android:textColor="#B3FFFFFF"
+            android:textColor="@color/text_muted"
             android:textSize="13sp" />
 
     </LinearLayout>

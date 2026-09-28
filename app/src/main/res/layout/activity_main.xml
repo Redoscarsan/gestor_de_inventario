@@ -6,24 +6,24 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_screen_gradient"
-    android:fitsSystemWindows="true"
     tools:targetApi="p"
     tools:ignore="UnusedAttribute"
     tools:context=".MainActivity">
 
     <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/app_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:elevation="6dp"
         android:outlineSpotShadowColor="@color/shadow_purple_spot"
         android:outlineAmbientShadowColor="@color/shadow_purple_ambient"
-        android:fitsSystemWindows="true"
         tools:targetApi="p">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/actionBarSize"
             android:background="@color/primary_dark_purple"
             app:titleTextColor="@color/white" />
 

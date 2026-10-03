@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">Gestor de Inventario</string>
-    
+
     <string name="resumen_nav_label">Inicio</string>
     <string name="catalogo_nav_label">Inventario</string>
     <string name="registrar_nav_label">Registrar</string>
@@ -11,21 +11,21 @@
     <string name="subtitulo_app">Sistema de Control de Existencias</string>
     <string name="header_subtitle">BODEGA CENTRAL</string>
     <string name="header_status_online">Server Activo</string>
-    
+
     <string name="seccion_resumen">Resumen General</string>
     <string name="card_total_titulo">Total Productos</string>
     <string name="card_total_valor">24</string>
-    
+
     <string name="card_critico_titulo">Stock Bajo</string>
     <string name="card_critico_valor">3</string>
-    
+
     <string name="seccion_acciones">Acciones Rápidas</string>
     <string name="btn_ver_catalogo">VER INVENTARIO</string>
     <string name="btn_nuevo_producto">AGREGAR NUEVO PRODUCTO</string>
     <string name="btn_integrantes">Equipo de Desarrollo</string>
-    
+
     <string name="footer_version">v0.1.0 (Alpha)</string>
-    
+
     <!-- Textos Pantalla Catálogo -->
     <string name="titulo_catalogo">Catálogo de Productos</string>
     <string name="hint_buscar_producto">Buscar producto</string>
@@ -80,4 +80,17 @@
     <string name="dialog_eliminar_cancelar">Cancelar</string>
     <string name="msg_stock_actualizado">Stock actualizado correctamente</string>
     <string name="msg_producto_eliminado">Producto eliminado del inventario</string>
+
+    <!-- Textos Autenticación / Login -->
+    <string name="titulo_login">Formulario de Login</string>
+    <string name="subtitulo_login">Acceso al Sistema de Inventario</string>
+    <string name="label_email">Correo Electrónico</string>
+    <string name="hint_email">usuario@correo.com</string>
+    <string name="label_password">Contraseña</string>
+    <string name="hint_password">••••••••</string>
+    <string name="btn_iniciar_sesion">INICIAR SESIÓN</string>
+    <string name="btn_registrarse">REGISTRARSE</string>
+    <string name="msg_login_exitoso">Sesión iniciada correctamente</string>
+    <string name="msg_registro_exitoso">Usuario registrado correctamente</string>
+    <string name="msg_error_autenticacion">Error en la autenticación</string>
 </resources>

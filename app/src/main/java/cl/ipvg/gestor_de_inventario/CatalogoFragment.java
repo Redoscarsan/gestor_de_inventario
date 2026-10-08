@@ -43,7 +43,6 @@ public class CatalogoFragment extends Fragment {
         listaFiltrada.addAll(listaCompleta);
 
         adapter = new ProductoAdapter(listaFiltrada, producto -> {
-            // Al tocar un producto, pasar su código para mostrar su información real
             Bundle bundle = new Bundle();
             bundle.putString("codigo_producto", producto.getCodigo());
 

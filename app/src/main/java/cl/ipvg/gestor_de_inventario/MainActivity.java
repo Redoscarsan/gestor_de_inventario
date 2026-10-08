@@ -43,7 +43,6 @@ public class MainActivity extends AppCompatActivity {
         if (navHostFragment != null) {
             NavController navController = navHostFragment.getNavController();
 
-            // Destinos principales para la barra superior y navegación
             appBarConfiguration = new AppBarConfiguration.Builder(
                     R.id.ResumenFragment,
                     R.id.CatalogoFragment,
@@ -51,7 +50,6 @@ public class MainActivity extends AppCompatActivity {
             ).build();
             NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
 
-            // Conectar la barra de navegación inferior
             NavigationUI.setupWithNavController(binding.contentMain.bottomNavigation, navController);
         }
     }

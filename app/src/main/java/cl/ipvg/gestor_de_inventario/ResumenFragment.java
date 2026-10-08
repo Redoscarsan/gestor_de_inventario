@@ -30,13 +30,11 @@ public class ResumenFragment extends Fragment {
 
         actualizarResumenKPIs();
 
-        // 1. Botón Ver Catálogo (Navega a la pantalla de inventario)
         binding.btnVerCatalogo.setOnClickListener(v ->
                 NavHostFragment.findNavController(ResumenFragment.this)
                         .navigate(R.id.action_ResumenFragment_to_CatalogoFragment)
         );
 
-        // 2. Botón Registrar Nuevo Producto (Navega al formulario)
         binding.btnNuevoProducto.setOnClickListener(v ->
                 NavHostFragment.findNavController(ResumenFragment.this)
                         .navigate(R.id.action_ResumenFragment_to_RegistrarProductoFragment)

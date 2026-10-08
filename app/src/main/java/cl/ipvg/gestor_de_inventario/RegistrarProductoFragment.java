@@ -29,9 +29,7 @@ public class RegistrarProductoFragment extends Fragment {
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // Botón Guardar Producto
         binding.btnGuardarProducto.setOnClickListener(v -> {
-            // Limpiar errores previos
             binding.editNombreProducto.setError(null);
             binding.editCodigoProducto.setError(null);
             binding.editStockProducto.setError(null);
@@ -101,17 +99,14 @@ public class RegistrarProductoFragment extends Fragment {
                 return;
             }
 
-            // Formato chileno CLP entero con separador de miles: $ 12.990
             String precioFormateado = String.format(java.util.Locale.GERMANY, "$ %,d", precioValor);
 
-            // Agregar a la memoria en el repositorio
             InventarioRepositorio.getInstancia().agregarProducto(
                     new Producto(nombre, codigo, stock, precioFormateado)
             );
 
             Toast.makeText(getContext(), R.string.msg_producto_guardado, Toast.LENGTH_SHORT).show();
 
-            // Navegar directamente al catálogo para mostrar el nuevo producto en la lista
             NavHostFragment.findNavController(RegistrarProductoFragment.this)
                     .navigate(R.id.action_RegistrarProductoFragment_to_CatalogoFragment);
         });

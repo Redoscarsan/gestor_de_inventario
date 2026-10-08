@@ -34,7 +34,6 @@ public class DetalleProductoFragment extends Fragment {
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // Obtener código de producto recibido por argumento
         if (getArguments() != null) {
             codigoProducto = getArguments().getString("codigo_producto");
         }
@@ -49,7 +48,6 @@ public class DetalleProductoFragment extends Fragment {
             binding.txtDetallePrecio.setText(productoActual.getPrecio());
             stockActual = productoActual.getStock();
         } else {
-            // Estado protegido si no se encuentra el producto
             binding.txtDetalleNombre.setText(R.string.detalle_no_encontrado);
             binding.txtDetalleCodigo.setText(R.string.placeholder_guiones);
             binding.txtDetallePrecio.setText(R.string.ejemplo_prod_precio);

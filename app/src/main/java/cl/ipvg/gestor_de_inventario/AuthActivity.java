@@ -31,7 +31,6 @@ public class AuthActivity extends AppCompatActivity {
             return insets;
         });
 
-        // Configurar los botones de tu layout
         findViewById(R.id.btnIniciarSesion).setOnClickListener(v -> {
             if (validacionBasica()) {
                 Toast.makeText(AuthActivity.this, "Datos válidos, iniciando sesión...", Toast.LENGTH_SHORT).show();
@@ -56,14 +55,12 @@ public class AuthActivity extends AppCompatActivity {
         String email = inputEmail.getText() != null ? inputEmail.getText().toString().trim() : "";
         String password = inputPassword.getText() != null ? inputPassword.getText().toString().trim() : "";
 
-        // Validar correo
         if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             Toast.makeText(AuthActivity.this, "Debe ingresar un correo electrónico válido", Toast.LENGTH_SHORT).show();
             inputEmail.setError("Correo inválido");
             return false;
         }
 
-        // Validar contraseña
         if (password.length() < 8 || password.length() > 20) {
             Toast.makeText(AuthActivity.this, "La contraseña debe tener entre 8 y 20 caracteres", Toast.LENGTH_SHORT).show();
             inputPassword.setError("Contraseña inválida (8 a 20 caracteres)");

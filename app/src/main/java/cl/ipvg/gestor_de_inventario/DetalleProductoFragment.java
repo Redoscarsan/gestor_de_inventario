@@ -14,7 +14,8 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import cl.ipvg.gestor_de_inventario.databinding.FragmentDetalleProductoBinding;
 
-public class DetalleProductoFragment extends Fragment {
+public class
+DetalleProductoFragment extends Fragment {
 
     private FragmentDetalleProductoBinding binding;
     private String codigoProducto;
@@ -43,9 +44,9 @@ public class DetalleProductoFragment extends Fragment {
         }
 
         if (productoActual != null) {
-            binding.txtDetalleNombre.setText(productoActual.getNombre());
-            binding.txtDetalleCodigo.setText(productoActual.getCodigo());
-            binding.txtDetallePrecio.setText(productoActual.getPrecio());
+            binding.txtDetalleNombre.setText(productoActual.getName());
+            binding.txtDetalleCodigo.setText(productoActual.getCode());
+            binding.txtDetallePrecio.setText(productoActual.getPrice());
             stockActual = productoActual.getStock();
         } else {
             binding.txtDetalleNombre.setText(R.string.detalle_no_encontrado);

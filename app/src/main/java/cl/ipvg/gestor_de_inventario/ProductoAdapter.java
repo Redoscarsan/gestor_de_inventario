@@ -36,8 +36,8 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
     @Override
     public void onBindViewHolder(@NonNull ProductoViewHolder holder, int position) {
         Producto p = listaProductos.get(position);
-        holder.binding.txtItemNombre.setText(p.getNombre());
-        holder.binding.txtItemSku.setText(p.getCodigo());
+        holder.binding.txtItemNombre.setText(p.getName());
+        holder.binding.txtItemSku.setText(p.getCode());
         
         android.content.Context ctx = holder.itemView.getContext();
         if (p.getStock() == 0) {
@@ -57,7 +57,7 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
             holder.binding.txtItemStock.setTextColor(androidx.core.content.ContextCompat.getColor(ctx, R.color.badge_success_text));
         }
         
-        holder.binding.txtItemPrecio.setText(p.getPrecio());
+        holder.binding.txtItemPrecio.setText(p.getPrice());
 
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {

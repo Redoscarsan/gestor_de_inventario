@@ -44,7 +44,7 @@ public class CatalogoFragment extends Fragment {
 
         adapter = new ProductoAdapter(listaFiltrada, producto -> {
             Bundle bundle = new Bundle();
-            bundle.putString("codigo_producto", producto.getCodigo());
+            bundle.putString("codigo_producto", producto.getCode());
 
             NavHostFragment.findNavController(CatalogoFragment.this)
                     .navigate(R.id.action_CatalogoFragment_to_DetalleProductoFragment, bundle);
@@ -110,8 +110,8 @@ public class CatalogoFragment extends Fragment {
             resultado.addAll(listaCompleta);
         } else {
             for (Producto p : listaCompleta) {
-                if (p.getNombre().toLowerCase().contains(texto) ||
-                    p.getCodigo().toLowerCase().contains(texto)) {
+                if (p.getName().toLowerCase().contains(texto) ||
+                    p.getCode().toLowerCase().contains(texto)) {
                     resultado.add(p);
                 }
             }

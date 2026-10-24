@@ -102,7 +102,7 @@ public class RegistrarProductoFragment extends Fragment {
             String precioFormateado = String.format(java.util.Locale.GERMANY, "$ %,d", precioValor);
 
             InventarioRepositorio.getInstancia().agregarProducto(
-                    new Producto(nombre, codigo, stock, precioFormateado)
+                    new Producto(nombre, codigo, stock, precioFormateado, stock > 0)
             );
 
             Toast.makeText(getContext(), R.string.msg_producto_guardado, Toast.LENGTH_SHORT).show();

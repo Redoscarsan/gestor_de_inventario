@@ -3,32 +3,38 @@ package cl.ipvg.gestor_de_inventario;
 import java.io.Serializable;
 
 public class Producto implements Serializable {
-    private String nombre;
-    private String codigo;
+    private String name;
+    private String code;
     private int stock;
-    private String precio;
+    private String price;
+    private boolean state;
 
-    public Producto(String nombre, String codigo, int stock, String precio) {
-        this.nombre = nombre;
-        this.codigo = codigo;
+    public Producto(String name, String code, int stock, String price, boolean state) {
+        this.name = name;
+        this.code = code;
         this.stock = stock;
-        this.precio = precio;
+        this.price = price;
+        this.state = state;
     }
 
-    public String getNombre() {
-        return nombre;
+    public Producto(String name, String code, int stock, String price) {
+        this(name, code, stock, price, true);
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public String getName() {
+        return name;
     }
 
-    public String getCodigo() {
-        return codigo;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public void setCodigo(String codigo) {
-        this.codigo = codigo;
+    public String getCode() {
+        return code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
     }
 
     public int getStock() {
@@ -39,11 +45,19 @@ public class Producto implements Serializable {
         this.stock = stock;
     }
 
-    public String getPrecio() {
-        return precio;
+    public String getPrice() {
+        return price;
     }
 
-    public void setPrecio(String precio) {
-        this.precio = precio;
+    public void setPrice(String price) {
+       this.price = price;
+    }
+
+    public boolean getState() {
+        return state;
+    }
+
+    public void setState(boolean state) {
+        this.state = state;
     }
 }

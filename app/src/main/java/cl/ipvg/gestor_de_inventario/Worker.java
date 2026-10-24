@@ -7,19 +7,21 @@ public class Worker implements Serializable {
     private String first_name;
     private String second_name;
     private String city;
-    private String region-province;
+    private String region_province;
     private String country;
     private String run;
     private String address;
+    private String phone;
 
-    public Worker(String first_name, String second_name, String city, String region-province, String country, String run, String address){
+    public Worker(String first_name, String second_name, String city, String region_province, String country, String run, String address, String phone){
         this.first_name = first_name;
         this.second_name = second_name;
         this.city = city;
-        this.region-province = region-province;
+        this.region_province = region_province;
         this.country = country;
         this.run = run;
         this.address = address;
+        this.phone = phone;
     }
 
     public String get_first_name(){
@@ -32,7 +34,7 @@ public class Worker implements Serializable {
         return city;
     }
     public String get_region(){
-        return region-province;
+        return region_province;
     }
     public String get_country(){
         return country;
@@ -43,26 +45,31 @@ public class Worker implements Serializable {
     public String get_address(){
         return address;
     }
+    public String getPhone() { return phone; }
 
-    public set_first_name(){
+    public void set_first_name(){
         this.first_name = first_name;
     }
-    public set_second_name(){
+    public void set_second_name(){
         this.second_name = second_name;
     }
-    public set_city(){
+    public void set_city(){
         this.city = city;
     }
-    public set_region_province(){
-        this.region-province = region-province;
+    public void set_region_province(){
+        this.region_province = region_province;
     }
-    public set_country(){
+    public void set_country(){
         this.country = country;
     }
-    public set_run(){
+    public void set_run(){
         this.run = run;
     }
-    public set_address(){
+    public void set_address(){
         this.address = address;
+    }
+
+    public void setPhone(String phone){
+        this.phone = phone;
     }
 }

@@ -2,7 +2,7 @@
 package cl.ipvg.gestor_de_inventario;
 
 import java.io.Serializable;
-
+import com.google.firebase.firestore.FirebaseFirestore;
 public class Worker implements Serializable {
     private String first_name;
     private String second_name;
@@ -72,4 +72,15 @@ public class Worker implements Serializable {
     public void setPhone(String phone){
         this.phone = phone;
     }
+    FirebaseFirestore db = FirebaseFirestore.getInstance();
+    public void createWorker(Worker worker) {
+        db.collection("workers")
+                .document(worker.get_run())
+                .set(worker)
+                .addOnSuccessListener(aVoid -> {
+                })
+                .addOnFailureListener(e -> {
+                });
+    }
+
 }

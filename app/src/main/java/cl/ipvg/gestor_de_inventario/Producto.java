@@ -1,6 +1,7 @@
 package cl.ipvg.gestor_de_inventario;
 
 import java.io.Serializable;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 public class Producto implements Serializable {
     private String name;
@@ -59,5 +60,15 @@ public class Producto implements Serializable {
 
     public void setState(boolean state) {
         this.state = state;
+    }
+    FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+    public void createProducto(Producto producto) {
+        db.collection("productos")
+                .add(producto)
+                .addOnSuccessListener(documentReference -> {
+                })
+                .addOnFailureListener(e -> {
+                });
     }
 }

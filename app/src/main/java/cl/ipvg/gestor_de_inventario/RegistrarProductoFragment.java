@@ -10,10 +10,13 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.google.firebase.firestore.FirebaseFirestore;
+
 import cl.ipvg.gestor_de_inventario.databinding.FragmentRegistrarProductoBinding;
 
 public class RegistrarProductoFragment extends Fragment {
 
+    private FirebaseFirestore db;
     private FragmentRegistrarProductoBinding binding;
 
     @Override
@@ -28,6 +31,9 @@ public class RegistrarProductoFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        // Initialize Firestore instance
+        db = FirebaseFirestore.getInstance();
 
         binding.btnGuardarProducto.setOnClickListener(v -> {
             binding.editNombreProducto.setError(null);
@@ -101,14 +107,11 @@ public class RegistrarProductoFragment extends Fragment {
 
             String precioFormateado = String.format(java.util.Locale.GERMANY, "$ %,d", precioValor);
 
-            InventarioRepositorio.getInstancia().agregarProducto(
-                    new Producto(nombre, codigo, stock, precioFormateado, stock > 0)
-            );
+            // Construct new product object
+            Producto nuevoProducto = new Producto(nombre, codigo, stock, precioFormateado, stock > 0);
 
-            Toast.makeText(getContext(), R.string.msg_producto_guardado, Toast.LENGTH_SHORT).show();
-
-            NavHostFragment.findNavController(RegistrarProductoFragment.this)
-                    .navigate(R.id.action_RegistrarProductoFragment_to_CatalogoFragment);
+            // Save to Firestore
+            createProducto(nuevoProducto);
         });
 
         // Boton Cancelar (Regresar al menu principal)
@@ -116,6 +119,25 @@ public class RegistrarProductoFragment extends Fragment {
                 NavHostFragment.findNavController(RegistrarProductoFragment.this)
                         .navigate(R.id.action_RegistrarProductoFragment_to_ResumenFragment)
         );
+    }
+
+    public void createProducto(Producto producto) {
+        db.collection("productos")
+                .add(producto)
+                .addOnSuccessListener(documentReference -> {
+                    if (getContext() != null) {
+                        Toast.makeText(getContext(), R.string.msg_producto_guardado, Toast.LENGTH_SHORT).show();
+
+                        // Navigate to Catalog Fragment after successful upload
+                        NavHostFragment.findNavController(RegistrarProductoFragment.this)
+                                .navigate(R.id.action_RegistrarProductoFragment_to_CatalogoFragment);
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    if (getContext() != null) {
+                        Toast.makeText(getContext(), "Error al guardar en Firebase: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    }
+                });
     }
 
     @Override

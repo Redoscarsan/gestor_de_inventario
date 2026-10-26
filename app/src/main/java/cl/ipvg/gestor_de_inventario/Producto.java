@@ -1,5 +1,9 @@
 package cl.ipvg.gestor_de_inventario;
 
+import static java.security.AccessController.getContext;
+
+import android.widget.Toast;
+
 import java.io.Serializable;
 import com.google.firebase.firestore.FirebaseFirestore;
 
@@ -51,7 +55,7 @@ public class Producto implements Serializable {
     }
 
     public void setPrice(String price) {
-       this.price = price;
+        this.price = price;
     }
 
     public boolean getState() {
@@ -61,14 +65,7 @@ public class Producto implements Serializable {
     public void setState(boolean state) {
         this.state = state;
     }
+
     FirebaseFirestore db = FirebaseFirestore.getInstance();
 
-    public void createProducto(Producto producto) {
-        db.collection("productos")
-                .add(producto)
-                .addOnSuccessListener(documentReference -> {
-                })
-                .addOnFailureListener(e -> {
-                });
-    }
 }

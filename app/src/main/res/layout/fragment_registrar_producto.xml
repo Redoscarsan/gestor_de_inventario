@@ -19,9 +19,6 @@
         android:paddingTop="24dp"
         android:paddingBottom="28dp">
 
-        <!-- ========================================== -->
-        <!-- ENCABEZADO: Titulo Principal               -->
-        <!-- ========================================== -->
         <TextView
             android:id="@+id/txtTituloRegistrar"
             android:layout_width="wrap_content"
@@ -33,10 +30,6 @@
             android:textSize="28sp"
             android:textStyle="bold" />
 
-        <!-- ========================================== -->
-        <!-- ========================================== -->
-        <!-- FORMULARIO: Tarjeta cuadrada               -->
-        <!-- ========================================== -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardZonaFormulario"
             android:layout_width="match_parent"
@@ -57,7 +50,6 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <!-- 1. Campo Nombre del Producto -->
                 <TextView
                     android:id="@+id/lblNombreProducto"
                     android:layout_width="wrap_content"
@@ -100,7 +92,6 @@
                         tools:ignore="VisualLintTextFieldSize,TouchTargetSizeCheck" />
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- 2. Campo Codigo -->
                 <TextView
                     android:id="@+id/lblCodigoProducto"
                     android:layout_width="wrap_content"
@@ -143,14 +134,12 @@
                         tools:ignore="VisualLintTextFieldSize,TouchTargetSizeCheck" />
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- 3. Fila de 2 Columnas: Stock Inicial y Precio -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:baselineAligned="false"
                     android:orientation="horizontal">
 
-                    <!-- Columna Stock -->
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -200,7 +189,6 @@
                         </com.google.android.material.card.MaterialCardView>
                     </LinearLayout>
 
-                    <!-- Columna Precio -->
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -255,16 +243,12 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- ========================================== -->
-        <!-- BOTONES: Guardar y Cancelar                -->
-        <!-- ========================================== -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:orientation="vertical">
 
-            <!-- Botón Guardar (Prioritario, más alto y llamativo) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnGuardarProducto"
                 android:layout_width="match_parent"
@@ -288,7 +272,6 @@
                 android:outlineAmbientShadowColor="@color/shadow_purple_ambient"
                 tools:ignore="VisualLintButtonSize" />
 
-            <!-- Botón Cancelar (Secundario, casi transparente) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCancelarRegistro"
                 android:layout_width="match_parent"

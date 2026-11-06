@@ -32,7 +32,6 @@ public class RegistrarProductoFragment extends Fragment {
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // Initialize Firestore instance
         db = FirebaseFirestore.getInstance();
 
         binding.btnGuardarProducto.setOnClickListener(v -> {
@@ -107,14 +106,11 @@ public class RegistrarProductoFragment extends Fragment {
 
             String precioFormateado = String.format(java.util.Locale.GERMANY, "$ %,d", precioValor);
 
-            // Construct new product object
             Producto nuevoProducto = new Producto(nombre, codigo, stock, precioFormateado, stock > 0);
 
-            // Save to Firestore
             createProducto(nuevoProducto);
         });
 
-        // Boton Cancelar (Regresar al menu principal)
         binding.btnCancelarRegistro.setOnClickListener(v ->
                 NavHostFragment.findNavController(RegistrarProductoFragment.this)
                         .navigate(R.id.action_RegistrarProductoFragment_to_ResumenFragment)
@@ -128,7 +124,6 @@ public class RegistrarProductoFragment extends Fragment {
                     if (getContext() != null) {
                         Toast.makeText(getContext(), R.string.msg_producto_guardado, Toast.LENGTH_SHORT).show();
 
-                        // Navigate to Catalog Fragment after successful upload
                         NavHostFragment.findNavController(RegistrarProductoFragment.this)
                                 .navigate(R.id.action_RegistrarProductoFragment_to_CatalogoFragment);
                     }

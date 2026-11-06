@@ -19,9 +19,6 @@
         android:paddingTop="24dp"
         android:paddingBottom="28dp">
 
-        <!-- ========================================== -->
-        <!-- ENCABEZADO: Titulo Principal               -->
-        <!-- ========================================== -->
         <TextView
             android:id="@+id/txtTituloDetalle"
             android:layout_width="wrap_content"
@@ -33,12 +30,6 @@
             android:textSize="28sp"
             android:textStyle="bold" />
 
-        <!-- ========================================== -->
-        <!-- Información del Producto                   -->
-        <!-- ========================================== -->
-        <!-- ========================================== -->
-        <!-- Información del Producto (Cuadrada)        -->
-        <!-- ========================================== -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardFichaProducto"
             android:layout_width="match_parent"
@@ -93,9 +84,6 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- ========================================== -->
-        <!-- Control y Ajuste de Stock (Cuadrada)       -->
-        <!-- ========================================== -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardAjusteStock"
             android:layout_width="match_parent"
@@ -125,14 +113,12 @@
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
-                <!-- Fila de Ajuste: [-] [ Contador ] [+] -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:orientation="horizontal">
 
-                    <!-- Botón Restar Stock (Glassmorphism, cuadrado) -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnRestarStock"
                         android:layout_width="54dp"
@@ -158,7 +144,6 @@
                         android:outlineAmbientShadowColor="@color/shadow_purple_ambient"
                         tools:ignore="VisualLintButtonSize" />
 
-                    <!-- Contador de Stock Central -->
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -189,7 +174,6 @@
                             android:textSize="13sp" />
                     </LinearLayout>
 
-                    <!-- Botón Sumar Stock (Glassmorphism, cuadrado) -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSumarStock"
                         android:layout_width="54dp"
@@ -217,7 +201,6 @@
 
                 </LinearLayout>
 
-                <!-- Estado del Stock en Recuadro Recto -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardBadgeEstado"
                     android:layout_width="wrap_content"
@@ -248,16 +231,12 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- ========================================== -->
-        <!-- BOTONES: Guardar, Eliminar y Volver        -->
-        <!-- ========================================== -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:orientation="vertical">
 
-            <!-- Botón Guardar Cambios (Prioritario, más alto con icono +) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnGuardarCambios"
                 android:layout_width="match_parent"
@@ -281,7 +260,6 @@
                 android:outlineAmbientShadowColor="@color/shadow_purple_ambient"
                 tools:ignore="VisualLintButtonSize" />
 
-            <!-- Botón Eliminar Producto (Secundario destructivo, glassmorphism) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnEliminarProducto"
                 android:layout_width="match_parent"
@@ -306,7 +284,6 @@
                 android:outlineAmbientShadowColor="@color/shadow_purple_ambient"
                 tools:ignore="VisualLintButtonSize" />
 
-            <!-- Botón Volver al Catálogo -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnVolverCatalogo"
                 style="@style/Widget.MaterialComponents.Button.TextButton"

@@ -21,9 +21,6 @@
         android:paddingEnd="24dp"
         android:paddingBottom="36dp">
 
-        <!-- ========================================== -->
-        <!-- ENCABEZADO: Icono y Titulo Principal       -->
-        <!-- ========================================== -->
         <ImageView
             android:id="@+id/imgLogoAuth"
             android:layout_width="64dp"
@@ -56,9 +53,6 @@
             android:textColor="@color/text_secondary"
             android:textSize="14sp" />
 
-        <!-- ========================================== -->
-        <!-- FORMULARIO: Tarjeta de vidrio/cuadrada     -->
-        <!-- ========================================== -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardFormularioAuth"
             android:layout_width="match_parent"
@@ -78,7 +72,6 @@
                 android:orientation="vertical"
                 android:padding="20dp">
 
-                <!-- 1. Campo Correo Electrónico -->
                 <TextView
                     android:id="@+id/lblEmail"
                     android:layout_width="wrap_content"
@@ -121,7 +114,6 @@
                         tools:ignore="VisualLintTextFieldSize,TouchTargetSizeCheck" />
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- 2. Campo Contraseña -->
                 <TextView
                     android:id="@+id/lblPassword"
                     android:layout_width="wrap_content"
@@ -166,9 +158,6 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- ========================================== -->
-        <!-- BOTONES: Iniciar Sesión y Registrarse      -->
-        <!-- ========================================== -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -195,7 +184,6 @@
                 app:elevation="8dp"
                 tools:ignore="VisualLintButtonSize" />
 
-            <!-- Botón Secundario: Registrarse -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnRegistrarse"
                 android:layout_width="match_parent"

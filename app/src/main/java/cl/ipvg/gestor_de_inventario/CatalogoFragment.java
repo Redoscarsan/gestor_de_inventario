@@ -53,7 +53,6 @@ public class CatalogoFragment extends Fragment {
         binding.rvProductos.setLayoutManager(new LinearLayoutManager(getContext()));
         binding.rvProductos.setAdapter(adapter);
 
-        // Botón para desplegar u ocultar el buscador
         binding.btnToggleBuscar.setOnClickListener(v -> {
             if (binding.cardBuscador.getVisibility() == View.VISIBLE) {
                 binding.cardBuscador.setVisibility(View.GONE);
@@ -64,7 +63,6 @@ public class CatalogoFragment extends Fragment {
             }
         });
 
-        // Buscador interactivo en tiempo real por nombre o código
         binding.editBuscarProducto.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -80,7 +78,6 @@ public class CatalogoFragment extends Fragment {
             }
         });
 
-        // Botón Volver al Menú Principal
         binding.btnVolverMenu.setOnClickListener(v ->
                 NavHostFragment.findNavController(CatalogoFragment.this)
                         .navigate(R.id.action_CatalogoFragment_to_ResumenFragment)
@@ -90,7 +87,6 @@ public class CatalogoFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        // Recargar datos por si se agregó, editó o eliminó un producto
         cargarDatosDesdeRepositorio();
         String filtroActual = binding.editBuscarProducto.getText() != null ?
                 binding.editBuscarProducto.getText().toString() : "";

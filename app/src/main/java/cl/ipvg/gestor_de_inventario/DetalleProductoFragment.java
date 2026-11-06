@@ -61,13 +61,11 @@ DetalleProductoFragment extends Fragment {
 
         actualizarVistasStock();
 
-        // 1. Boton Sumar Stock (+)
         binding.btnSumarStock.setOnClickListener(v -> {
             stockActual++;
             actualizarVistasStock();
         });
 
-        // 2. Boton Restar Stock (-)
         binding.btnRestarStock.setOnClickListener(v -> {
             if (stockActual > 0) {
                 stockActual--;
@@ -77,7 +75,6 @@ DetalleProductoFragment extends Fragment {
             }
         });
 
-        // 3. Boton Guardar Cambios (Actualiza el stock en memoria y vuelve limpio)
         binding.btnGuardarCambios.setOnClickListener(v -> {
             if (codigoProducto != null) {
                 InventarioRepositorio.getInstancia().actualizarStock(codigoProducto, stockActual);
@@ -86,7 +83,6 @@ DetalleProductoFragment extends Fragment {
             NavHostFragment.findNavController(DetalleProductoFragment.this).popBackStack();
         });
 
-        // 4. Boton Eliminar Producto (Con dialogo de confirmacion y borrado en memoria)
         binding.btnEliminarProducto.setOnClickListener(v -> {
             if (getContext() != null) {
                 new MaterialAlertDialogBuilder(getContext())
@@ -104,7 +100,6 @@ DetalleProductoFragment extends Fragment {
             }
         });
 
-        // 5. Boton Volver al Catalogo
         binding.btnVolverCatalogo.setOnClickListener(v ->
                 NavHostFragment.findNavController(DetalleProductoFragment.this).popBackStack()
         );

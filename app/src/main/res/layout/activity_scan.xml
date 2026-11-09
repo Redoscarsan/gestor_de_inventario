@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/bg_screen"
+    tools:targetApi="p">
 
     <!-- ZXing Camera Viewfinder -->
     <com.journeyapps.barcodescanner.DecoratedBarcodeView
@@ -11,43 +14,121 @@
         android:layout_height="match_parent"
         app:zxing_scanner_layout="@layout/zxing_barcode_scanner" />
 
+    <!-- ENCABEZADO SUPERIOR: Estilo Glassmorphism / Púrpura -->
     <LinearLayout
+        android:id="@+id/headerScan"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true"
-        android:background="#80000000"
+        android:background="@color/primary_dark_purple"
+        android:elevation="6dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="16dp">
+        android:paddingStart="16dp"
+        android:paddingTop="36dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp">
 
-        <ImageButton
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnBack"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Atrás"
-            android:src="@android:drawable/ic_menu_revert"
-            app:tint="#FFFFFF" />
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:minWidth="44dp"
+            android:minHeight="44dp"
+            android:padding="0dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:insetLeft="0dp"
+            android:insetRight="0dp"
+            android:contentDescription="Volver"
+            app:icon="@drawable/ic_nav_home"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            app:iconTint="@color/white"
+            android:background="@drawable/bg_btn_glass_secondary"
+            app:backgroundTint="@null"
+            app:cornerRadius="0dp"
+            tools:ignore="TouchTargetSizeCheck" />
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
+            android:layout_width="155dp"
+            android:layout_height="56dp"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/inter"
             android:text="Escanear Código de Barras"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/white"
             android:textSize="18sp"
             android:textStyle="bold" />
+
+        <!-- Botón Linterna (Flash) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnToggleFlash"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="40dp"
+            android:fontFamily="@font/inter"
+            android:text="LINTERNA: APAGADA"
+            android:textColor="@color/white"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_btn_glass_secondary"
+            app:backgroundTint="@null"
+            app:cornerRadius="0dp"
+            app:elevation="2dp" />
     </LinearLayout>
 
-    <TextView
+    <!-- PANEL INFERIOR: Instrucciones y Botones -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:background="#80000000"
-        android:gravity="center"
-        android:padding="24dp"
-        android:text="Alinea el código de barras dentro del marco"
-        android:textColor="#FFFFFF"
-        android:textSize="14sp" />
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Tarjeta de Instrucciones Glassmorphism -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="@color/card_glass_bg"
+            app:cardCornerRadius="0dp"
+            app:cardElevation="6dp"
+            android:outlineSpotShadowColor="@color/shadow_purple_spot"
+            android:outlineAmbientShadowColor="@color/shadow_purple_ambient"
+            app:strokeColor="@color/card_glass_stroke"
+            app:strokeWidth="1.5dp">
+
+            <TextView
+                android:id="@+id/txtStatusScan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter"
+                android:gravity="center"
+                android:padding="16dp"
+                android:text="Alinea el código de barras dentro del marco"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Botón Cancelar -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCancelarScan"
+            android:layout_width="370dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_btn_metallic_primary"
+            android:fontFamily="@font/inter"
+            android:minHeight="54dp"
+            android:outlineAmbientShadowColor="@color/shadow_purple_ambient"
+            android:outlineSpotShadowColor="@color/shadow_purple_spot"
+            android:text="CANCELAR ESCANEO"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null"
+            app:cornerRadius="0dp"
+            app:elevation="6dp" />
+    </LinearLayout>
 
 </RelativeLayout>

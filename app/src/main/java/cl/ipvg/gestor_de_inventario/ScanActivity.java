@@ -1,11 +1,12 @@
 package cl.ipvg.gestor_de_inventario;
 
 import android.os.Bundle;
-import android.widget.ImageButton;
+import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.button.MaterialButton;
 import com.journeyapps.barcodescanner.CaptureManager;
 import com.journeyapps.barcodescanner.DecoratedBarcodeView;
 
@@ -13,6 +14,7 @@ public class ScanActivity extends AppCompatActivity {
 
     private CaptureManager capture;
     private DecoratedBarcodeView barcodeScannerView;
+    private boolean isFlashOn = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,9 +23,29 @@ public class ScanActivity extends AppCompatActivity {
 
         barcodeScannerView = findViewById(R.id.barcode_scanner);
 
-        ImageButton btnBack = findViewById(R.id.btnBack);
+        View btnBack = findViewById(R.id.btnBack);
         if (btnBack != null) {
             btnBack.setOnClickListener(v -> finish());
+        }
+
+        MaterialButton btnFlash = findViewById(R.id.btnToggleFlash);
+        if (btnFlash != null) {
+            btnFlash.setOnClickListener(v -> {
+                if (isFlashOn) {
+                    barcodeScannerView.setTorchOff();
+                    isFlashOn = false;
+                    btnFlash.setText("LINTERNA: OFF");
+                } else {
+                    barcodeScannerView.setTorchOn();
+                    isFlashOn = true;
+                    btnFlash.setText("LINTERNA: ON");
+                }
+            });
+        }
+
+        View btnCancelar = findViewById(R.id.btnCancelarScan);
+        if (btnCancelar != null) {
+            btnCancelar.setOnClickListener(v -> finish());
         }
 
         capture = new CaptureManager(this, barcodeScannerView);

@@ -19,6 +19,16 @@ public class RegistrarProductoFragment extends Fragment {
     private FirebaseFirestore db;
     private FragmentRegistrarProductoBinding binding;
 
+    private final androidx.activity.result.ActivityResultLauncher<android.content.Intent> scanLauncher =
+            registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == android.app.Activity.RESULT_OK && result.getData() != null) {
+                    String barcode = result.getData().getStringExtra("SCAN_RESULT");
+                    if (barcode != null && binding != null) {
+                        binding.editCodigoProducto.setText(barcode);
+                    }
+                }
+            });
+
     @Override
     public View onCreateView(
             @NonNull LayoutInflater inflater, ViewGroup container,
@@ -109,6 +119,11 @@ public class RegistrarProductoFragment extends Fragment {
             Producto nuevoProducto = new Producto(nombre, codigo, stock, precioFormateado, stock > 0);
 
             createProducto(nuevoProducto);
+        });
+
+        binding.btnEscanearCodigo.setOnClickListener(v -> {
+            android.content.Intent intent = new android.content.Intent(getContext(), ScanActivity.class);
+            scanLauncher.launch(intent);
         });
 
         binding.btnCancelarRegistro.setOnClickListener(v ->

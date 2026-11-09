@@ -66,6 +66,5 @@ public class Producto implements Serializable {
         this.state = state;
     }
 
-    FirebaseFirestore db = FirebaseFirestore.getInstance();
 
 }

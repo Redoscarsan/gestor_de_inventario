@@ -8,7 +8,7 @@ public class Role implements Serializable {
     private String description;
     private int level_access;
     private String type;
-
+    public Role() {}
     public Role(String name_role, String description, int level_access, String type){
         this.name_role = name_role;
         this.description = description;
@@ -40,15 +40,6 @@ public class Role implements Serializable {
     }
     public void set_type(){
         this.type = type;
-    }
-    FirebaseFirestore db = FirebaseFirestore.getInstance();
-    public void createRole(Role role) {
-        db.collection("roles")
-                .add(role)
-                .addOnSuccessListener(documentReference -> {
-                })
-                .addOnFailureListener(e -> {
-                });
     }
 
 }

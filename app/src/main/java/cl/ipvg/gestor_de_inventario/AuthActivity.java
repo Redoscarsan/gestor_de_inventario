@@ -44,10 +44,8 @@ public class AuthActivity extends AppCompatActivity {
         });
 
         findViewById(R.id.btnRegistrarse).setOnClickListener(v -> {
-            if (validacionBasica()) {
-                Toast.makeText(AuthActivity.this, "Datos válidos, registrando usuario...", Toast.LENGTH_SHORT).show();
-                // Aquí se debería registrar en la base de datos
-            }
+            Intent intent = new Intent(AuthActivity.this, RegisterActivity.class);
+            startActivity(intent);
         });
     }
 

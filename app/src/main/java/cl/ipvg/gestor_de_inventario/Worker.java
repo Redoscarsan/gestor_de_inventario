@@ -12,8 +12,9 @@ public class Worker implements Serializable {
     private String run;
     private String address;
     private String phone;
-
-    public Worker(String first_name, String second_name, String city, String region_province, String country, String run, String address, String phone){
+    private Role rol;
+    public Worker() {}
+    public Worker(String first_name, String second_name, String city, String region_province, String country, String run, String address, String phone, Role rol){
         this.first_name = first_name;
         this.second_name = second_name;
         this.city = city;
@@ -22,6 +23,7 @@ public class Worker implements Serializable {
         this.run = run;
         this.address = address;
         this.phone = phone;
+        this.rol = rol;
     }
 
     public String get_first_name(){
@@ -46,6 +48,7 @@ public class Worker implements Serializable {
         return address;
     }
     public String getPhone() { return phone; }
+    public Role getRol() {return rol;}
 
     public void set_first_name(){
         this.first_name = first_name;
@@ -68,19 +71,9 @@ public class Worker implements Serializable {
     public void set_address(){
         this.address = address;
     }
-
     public void setPhone(String phone){
         this.phone = phone;
     }
-    FirebaseFirestore db = FirebaseFirestore.getInstance();
-    public void createWorker(Worker worker) {
-        db.collection("workers")
-                .document(worker.get_run())
-                .set(worker)
-                .addOnSuccessListener(aVoid -> {
-                })
-                .addOnFailureListener(e -> {
-                });
-    }
+    public void setRol(Role rol) { this.rol = rol; }
 
 }

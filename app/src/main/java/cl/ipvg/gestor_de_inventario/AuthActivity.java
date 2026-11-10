@@ -12,9 +12,14 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FirebaseFirestore;
+
 public class AuthActivity extends AppCompatActivity {
 
     private EditText inputEmail, inputPassword;
+    private FirebaseAuth mAuth;
+    private FirebaseFirestore db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,6 +30,9 @@ public class AuthActivity extends AppCompatActivity {
         inputEmail = findViewById(R.id.editEmail);
         inputPassword = findViewById(R.id.editPassword);
 
+        mAuth = FirebaseAuth.getInstance();
+        db = FirebaseFirestore.getInstance();
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -32,14 +40,8 @@ public class AuthActivity extends AppCompatActivity {
         });
 
         findViewById(R.id.btnIniciarSesion).setOnClickListener(v -> {
-            if (validacionBasica()) {
-                Toast.makeText(AuthActivity.this, "Datos válidos, iniciando sesión...", Toast.LENGTH_SHORT).show();
-                // Aquí se debería hacer una consulta a la base de datos para
-                // verificar que el usuario exista en realidad y determinar su rol.
-                // Si el usuario existe se redirigirá a la pantalla principal
-                Intent intent = new Intent(this, MainActivity.class);
-                startActivity(intent);
-
+            if (validarCamposBasicos()) {
+                iniciarSesionConFirebase();
             }
         });
 
@@ -49,7 +51,7 @@ public class AuthActivity extends AppCompatActivity {
         });
     }
 
-    private boolean validacionBasica() {
+    private boolean validarCamposBasicos() {
         String email = inputEmail.getText() != null ? inputEmail.getText().toString().trim() : "";
         String password = inputPassword.getText() != null ? inputPassword.getText().toString().trim() : "";
 
@@ -66,5 +68,46 @@ public class AuthActivity extends AppCompatActivity {
         }
 
         return true;
+    }
+
+    private void iniciarSesionConFirebase() {
+        String email = inputEmail.getText().toString().trim();
+        String password = inputPassword.getText().toString().trim();
+
+        Toast.makeText(this, "Iniciando sesión...", Toast.LENGTH_SHORT).show();
+
+        mAuth.signInWithEmailAndPassword(email, password)
+                .addOnCompleteListener(this, authTask -> {
+                    if (authTask.isSuccessful() && authTask.getResult().getUser() != null) {
+
+                        String uid = authTask.getResult().getUser().getUid();
+
+                        db.collection("Worker")
+                                .document(uid)
+                                .get()
+                                .addOnSuccessListener(documentSnapshot -> {
+                                    if (documentSnapshot.exists()) {
+                                        Worker workerLogueado = documentSnapshot.toObject(Worker.class);
+
+                                        // El usuario se guarda en una instancia global para utilizar sus datos en las demás pantallas
+                                        UserSession.getInstancia().setWorkerActual(workerLogueado);
+
+                                        String nombreUsuario = workerLogueado != null ? workerLogueado.get_first_name() : "";
+                                        Toast.makeText(AuthActivity.this, "Bienvenido/a " + nombreUsuario, Toast.LENGTH_SHORT).show();
+
+                                        Intent intent = new Intent(AuthActivity.this, MainActivity.class);
+                                        startActivity(intent);
+                                        finish();
+                                    } else {
+                                        Toast.makeText(AuthActivity.this, "Error: No se encontró la información del trabajador en la base de datos.", Toast.LENGTH_LONG).show();
+                                    }
+                                })
+                                .addOnFailureListener(e -> Toast.makeText(AuthActivity.this, "Error al consultar la base de datos: " + e.getLocalizedMessage(), Toast.LENGTH_LONG).show());
+
+                    } else {
+                        String errorMsg = authTask.getException() != null ? authTask.getException().getLocalizedMessage() : "Credenciales incorrectas";
+                        Toast.makeText(AuthActivity.this, "Error de autenticación: " + errorMsg, Toast.LENGTH_LONG).show();
+                    }
+                });
     }
 }

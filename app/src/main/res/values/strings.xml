@@ -97,17 +97,17 @@
     <!-- Textos Registro Trabajador -->
     <string name="titulo_registro_worker">Registro de Trabajador</string>
     <string name="subtitulo_registro_worker">Ingrese los datos para la nueva cuenta</string>
-    <string name="label_first_name">Primer Nombre</string>
+    <string name="label_first_name">Nombre</string>
     <string name="hint_first_name">Juan</string>
-    <string name="label_second_name">Segundo Nombre / Apellidos</string>
-    <string name="hint_second_name">Pérez Gómez</string>
-    <string name="label_run">RUN / RUT</string>
+    <string name="label_second_name">Apellido</string>
+    <string name="hint_second_name">Pérez</string>
+    <string name="label_run">RUT</string>
     <string name="hint_run">12345678-9</string>
     <string name="label_phone">Teléfono</string>
     <string name="hint_phone">+56912345678</string>
     <string name="label_city">Ciudad</string>
     <string name="hint_city">Concepción</string>
-    <string name="label_region">Región / Provincia</string>
+    <string name="label_region">Región</string>
     <string name="hint_region">Biobío</string>
     <string name="label_country">País</string>
     <string name="hint_country">Chile</string>

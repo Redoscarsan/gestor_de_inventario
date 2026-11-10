@@ -65,7 +65,6 @@ public class RegisterActivity extends AppCompatActivity {
         String country = editCountry.getText() != null ? editCountry.getText().toString().trim() : "";
         String address = editAddress.getText() != null ? editAddress.getText().toString().trim() : "";
 
-        // Validaciones
         if (TextUtils.isEmpty(firstName)) {
             editFirstName.setError(getString(R.string.err_campo_requerido));
             return;
@@ -102,7 +101,7 @@ public class RegisterActivity extends AppCompatActivity {
                         Role defaultRole = new Role("Administrador", "Acceso a todas las funcionalidades de la app", 3, "ADMINISTRADOR");
 
                         Worker newWorker = new Worker(firstName, secondName, city, region, country, run, address, phone, defaultRole);
-                        // Se utilizará el id generado por firebase Auth para acceder a cada registro
+                        // Se utilizará el id generado por firebase Auth para acceder a cada registro de FireStore
                         String uid = authTask.getResult().getUser().getUid();
 
                         db.collection("Worker")

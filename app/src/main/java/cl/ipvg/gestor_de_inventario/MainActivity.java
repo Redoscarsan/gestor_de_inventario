@@ -1,5 +1,6 @@
 package cl.ipvg.gestor_de_inventario;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
@@ -70,6 +71,16 @@ public class MainActivity extends AppCompatActivity {
             } else {
                 androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES);
             }
+            return true;
+        } else if (id == R.id.action_logout_top){
+            // Se limpia la sesion en local y la de firebase Auth
+            com.google.firebase.auth.FirebaseAuth.getInstance().signOut();
+            UserSession.getInstancia().cerrarSesion();
+
+            Intent intent = new Intent(MainActivity.this, AuthActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
             return true;
         }
 

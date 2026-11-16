@@ -51,6 +51,26 @@ public class AuthActivity extends AppCompatActivity {
         });
     }
 
+    @Override
+    protected void onStart() {
+        super.onStart();
+
+        if (mAuth.getCurrentUser() != null) {
+            String uid = mAuth.getCurrentUser().getUid();
+            db.collection("Worker").document(uid).get()
+                    .addOnSuccessListener(documentSnapshot -> {
+                        if (documentSnapshot.exists()) {
+                            Worker workerLogueado = documentSnapshot.toObject(Worker.class);
+                            UserSession.getInstancia().setWorkerActual(workerLogueado);
+
+                            Intent intent = new Intent(AuthActivity.this, MainActivity.class);
+                            startActivity(intent);
+                            finish();
+                        }
+                    });
+        }
+    }
+
     private boolean validarCamposBasicos() {
         String email = inputEmail.getText() != null ? inputEmail.getText().toString().trim() : "";
         String password = inputPassword.getText() != null ? inputPassword.getText().toString().trim() : "";

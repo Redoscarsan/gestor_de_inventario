@@ -108,6 +108,9 @@ public class RegisterActivity extends AppCompatActivity {
                                 .document(uid)
                                 .set(newWorker)
                                 .addOnSuccessListener(aVoid -> {
+                                    // Establecer el usuario recién registrado en la sesión global
+                                    UserSession.getInstancia().setWorkerActual(newWorker);
+
                                     Toast.makeText(RegisterActivity.this, "Trabajador registrado con éxito", Toast.LENGTH_SHORT).show();
                                     Intent intent = new Intent(RegisterActivity.this, MainActivity.class);
                                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

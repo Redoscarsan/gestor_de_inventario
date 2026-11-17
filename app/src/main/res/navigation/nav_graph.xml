@@ -62,4 +62,15 @@
             app:destination="@id/CatalogoFragment" />
     </fragment>
 
+    <fragment
+        android:id="@+id/RolesFragment"
+        android:name="cl.ipvg.gestor_de_inventario.RolesFragment"
+        android:label="@string/roles_nav_label"
+        tools:layout="@layout/fragment_roles">
+
+        <action
+            android:id="@+id/action_RolesFragment_to_ResumenFragment"
+            app:destination="@id/ResumenFragment" />
+    </fragment>
+
 </navigation>

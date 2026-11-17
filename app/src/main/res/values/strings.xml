@@ -4,6 +4,8 @@
     <string name="resumen_nav_label">Inicio</string>
     <string name="catalogo_nav_label">Inventario</string>
     <string name="registrar_nav_label">Registrar</string>
+    <string name="roles_nav_label">Roles</string>
+    <string name="logout_nav_label">Cerrar sesión</string>
     <string name="btn_volver_menu">VOLVER AL MENÚ</string>
 
     <!-- Textos Menú Principal -->

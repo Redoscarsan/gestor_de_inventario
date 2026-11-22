@@ -53,6 +53,14 @@ public class MainActivity extends AppCompatActivity {
             NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
 
             NavigationUI.setupWithNavController(binding.contentMain.bottomNavigation, navController);
+
+            Worker workerActual = UserSession.getInstancia().getWorkerActual();
+            boolean esAdmin = (workerActual != null && workerActual.getRol() != null && workerActual.getRol().get_level() == 3);
+            if (!esAdmin) {
+                binding.contentMain.bottomNavigation.getMenu()
+                        .findItem(R.id.RegistrarProductoFragment)
+                        .setVisible(false);
+            }
         }
     }
 

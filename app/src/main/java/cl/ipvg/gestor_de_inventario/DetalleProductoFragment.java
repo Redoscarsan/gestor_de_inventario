@@ -14,8 +14,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import cl.ipvg.gestor_de_inventario.databinding.FragmentDetalleProductoBinding;
 
-public class
-DetalleProductoFragment extends Fragment {
+public class DetalleProductoFragment extends Fragment {
 
     private FragmentDetalleProductoBinding binding;
     private String codigoProducto;
@@ -43,23 +42,35 @@ DetalleProductoFragment extends Fragment {
             productoActual = InventarioRepositorio.getInstancia().obtenerPorCodigo(codigoProducto);
         }
 
+        Worker workerSesion = UserSession.getInstancia().getWorkerActual();
+        boolean esAdmin = (workerSesion != null && workerSesion.getRol() != null && workerSesion.getRol().get_level() == 3);
+
         if (productoActual != null) {
             binding.txtDetalleNombre.setText(productoActual.getName());
             binding.txtDetalleCodigo.setText(productoActual.getCode());
-            binding.txtDetallePrecio.setText(productoActual.getPrice());
+            binding.editDetallePrecio.setText(productoActual.getPrice());
             stockActual = productoActual.getStock();
         } else {
             binding.txtDetalleNombre.setText(R.string.detalle_no_encontrado);
             binding.txtDetalleCodigo.setText(R.string.placeholder_guiones);
-            binding.txtDetallePrecio.setText(R.string.ejemplo_prod_precio);
+            binding.editDetallePrecio.setText(R.string.ejemplo_prod_precio);
             stockActual = 0;
             binding.btnSumarStock.setEnabled(false);
             binding.btnRestarStock.setEnabled(false);
             binding.btnGuardarCambios.setEnabled(false);
             binding.btnEliminarProducto.setEnabled(false);
+            binding.editDetallePrecio.setEnabled(false);
         }
 
         actualizarVistasStock();
+
+        if (!esAdmin) {
+            binding.btnEliminarProducto.setVisibility(View.GONE);
+            binding.editDetallePrecio.setEnabled(false);
+            binding.editDetallePrecio.setFocusable(false);
+        } else {
+            binding.editDetallePrecio.setEnabled(true);
+        }
 
         binding.btnSumarStock.setOnClickListener(v -> {
             stockActual++;
@@ -76,28 +87,83 @@ DetalleProductoFragment extends Fragment {
         });
 
         binding.btnGuardarCambios.setOnClickListener(v -> {
-            if (codigoProducto != null) {
-                InventarioRepositorio.getInstancia().actualizarStock(codigoProducto, stockActual);
+            if (codigoProducto == null) return;
+
+            String nuevoPrecio = null;
+            if (esAdmin) {
+                String precioStr = binding.editDetallePrecio.getText().toString().trim();
+                String precioLimpio = precioStr.replace("$", "").trim();
+                if (precioLimpio.isEmpty() || !precioLimpio.matches("^[0-9]+(?:\\.[0-9]+)*$")) {
+                    binding.editDetallePrecio.setError(getString(R.string.msg_precio_invalido));
+                    return;
+                }
+                try {
+                    long precioValor = Long.parseLong(precioLimpio.replace(".", ""));
+                    if (precioValor <= 0) {
+                        binding.editDetallePrecio.setError(getString(R.string.msg_precio_invalido));
+                        return;
+                    }
+                    nuevoPrecio = String.format(java.util.Locale.GERMANY, "$ %,d", precioValor);
+                } catch (NumberFormatException e) {
+                    binding.editDetallePrecio.setError(getString(R.string.msg_precio_invalido));
+                    return;
+                }
             }
-            Toast.makeText(getContext(), R.string.msg_stock_actualizado, Toast.LENGTH_SHORT).show();
-            NavHostFragment.findNavController(DetalleProductoFragment.this).popBackStack();
+
+            setBotonesAccionHabilitados(false);
+
+            InventarioRepositorio.getInstancia().actualizarProducto(
+                    codigoProducto,
+                    stockActual,
+                    nuevoPrecio,
+                    new InventarioRepositorio.OnOperacionListener() {
+                        @Override
+                        public void onCompletado() {
+                            if (!isAdded() || getContext() == null) return;
+                            Toast.makeText(getContext(), R.string.msg_stock_actualizado, Toast.LENGTH_SHORT).show();
+                            NavHostFragment.findNavController(DetalleProductoFragment.this).popBackStack();
+                        }
+
+                        @Override
+                        public void onError(Exception e) {
+                            if (!isAdded() || getContext() == null) return;
+                            setBotonesAccionHabilitados(true);
+                            Toast.makeText(getContext(), "Error al actualizar: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                        }
+                    }
+            );
         });
 
         binding.btnEliminarProducto.setOnClickListener(v -> {
-            if (getContext() != null) {
-                new MaterialAlertDialogBuilder(getContext())
-                        .setTitle(R.string.dialog_eliminar_titulo)
-                        .setMessage(R.string.dialog_eliminar_mensaje)
-                        .setPositiveButton(R.string.dialog_eliminar_confirmar, (dialog, which) -> {
-                            if (codigoProducto != null) {
-                                InventarioRepositorio.getInstancia().eliminarProducto(codigoProducto);
-                            }
-                            Toast.makeText(getContext(), R.string.msg_producto_eliminado, Toast.LENGTH_SHORT).show();
-                            NavHostFragment.findNavController(DetalleProductoFragment.this).popBackStack();
-                        })
-                        .setNegativeButton(R.string.dialog_eliminar_cancelar, null)
-                        .show();
-            }
+            if (getContext() == null || codigoProducto == null) return;
+
+            new MaterialAlertDialogBuilder(getContext())
+                    .setTitle(R.string.dialog_eliminar_titulo)
+                    .setMessage(R.string.dialog_eliminar_mensaje)
+                    .setPositiveButton(R.string.dialog_eliminar_confirmar, (dialog, which) -> {
+                        setBotonesAccionHabilitados(false);
+
+                        InventarioRepositorio.getInstancia().eliminarProducto(
+                                codigoProducto,
+                                new InventarioRepositorio.OnOperacionListener() {
+                                    @Override
+                                    public void onCompletado() {
+                                        if (!isAdded() || getContext() == null) return;
+                                        Toast.makeText(getContext(), R.string.msg_producto_eliminado, Toast.LENGTH_SHORT).show();
+                                        NavHostFragment.findNavController(DetalleProductoFragment.this).popBackStack();
+                                    }
+
+                                    @Override
+                                    public void onError(Exception e) {
+                                        if (!isAdded() || getContext() == null) return;
+                                        setBotonesAccionHabilitados(true);
+                                        Toast.makeText(getContext(), "Error al eliminar: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                                    }
+                                }
+                        );
+                    })
+                    .setNegativeButton(R.string.dialog_eliminar_cancelar, null)
+                    .show();
         });
 
         binding.btnVolverCatalogo.setOnClickListener(v ->
@@ -132,5 +198,13 @@ DetalleProductoFragment extends Fragment {
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
+    }
+
+    private void setBotonesAccionHabilitados(boolean habilitado) {
+        if (binding == null) return;
+        binding.btnGuardarCambios.setEnabled(habilitado);
+        binding.btnEliminarProducto.setEnabled(habilitado);
+        binding.btnSumarStock.setEnabled(habilitado);
+        binding.btnRestarStock.setEnabled(habilitado);
     }
 }

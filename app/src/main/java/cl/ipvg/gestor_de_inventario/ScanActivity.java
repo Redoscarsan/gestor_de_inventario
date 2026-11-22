@@ -1,5 +1,6 @@
 package cl.ipvg.gestor_de_inventario;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 
@@ -7,8 +8,12 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
+import com.journeyapps.barcodescanner.BarcodeCallback;
+import com.journeyapps.barcodescanner.BarcodeResult;
 import com.journeyapps.barcodescanner.CaptureManager;
 import com.journeyapps.barcodescanner.DecoratedBarcodeView;
+
+import java.util.List;
 
 public class ScanActivity extends AppCompatActivity {
 
@@ -52,6 +57,22 @@ public class ScanActivity extends AppCompatActivity {
         capture.initializeFromIntent(getIntent(), savedInstanceState);
         capture.setShowMissingCameraPermissionDialog(true);
         capture.decode();
+
+        barcodeScannerView.decodeSingle(new BarcodeCallback() {
+            @Override
+            public void barcodeResult(BarcodeResult result) {
+                if (result != null && result.getText() != null) {
+                    Intent data = new Intent();
+                    data.putExtra("SCAN_RESULT", result.getText());
+                    setResult(RESULT_OK, data);
+                    finish();
+                }
+            }
+
+            @Override
+            public void possibleResultPoints(List<com.google.zxing.ResultPoint> resultPoints) {
+            }
+        });
     }
 
     @Override

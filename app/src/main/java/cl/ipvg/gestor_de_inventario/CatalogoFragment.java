@@ -6,6 +6,7 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
@@ -36,11 +37,6 @@ public class CatalogoFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
-        cargarDatosDesdeRepositorio();
-
-        listaFiltrada.clear();
-        listaFiltrada.addAll(listaCompleta);
 
         adapter = new ProductoAdapter(listaFiltrada, producto -> {
             Bundle bundle = new Bundle();
@@ -88,17 +84,34 @@ public class CatalogoFragment extends Fragment {
     public void onResume() {
         super.onResume();
         cargarDatosDesdeRepositorio();
-        String filtroActual = binding.editBuscarProducto.getText() != null ?
-                binding.editBuscarProducto.getText().toString() : "";
-        filtrarProductos(filtroActual);
     }
 
     private void cargarDatosDesdeRepositorio() {
-        listaCompleta.clear();
-        listaCompleta.addAll(InventarioRepositorio.getInstancia().obtenerTodos());
+        InventarioRepositorio.getInstancia().obtenerTodos(new InventarioRepositorio.OnProductosCargadosListener() {
+            @Override
+            public void onExito(List<Producto> listaProductos) {
+                if (!isAdded() || binding == null) return;
+
+                listaCompleta.clear();
+                listaCompleta.addAll(listaProductos);
+
+                String filtroActual = binding.editBuscarProducto.getText() != null
+                        ? binding.editBuscarProducto.getText().toString()
+                        : "";
+                filtrarProductos(filtroActual);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                if (!isAdded() || getContext() == null) return;
+                Toast.makeText(getContext(), "Error al cargar catálogo: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private void filtrarProductos(String query) {
+        if (binding == null) return;
+
         String texto = query.trim().toLowerCase();
         List<Producto> resultado = new ArrayList<>();
 
@@ -106,8 +119,9 @@ public class CatalogoFragment extends Fragment {
             resultado.addAll(listaCompleta);
         } else {
             for (Producto p : listaCompleta) {
-                if (p.getName().toLowerCase().contains(texto) ||
-                    p.getCode().toLowerCase().contains(texto)) {
+                boolean coincideNombre = p.getName() != null && p.getName().toLowerCase().contains(texto);
+                boolean coincideCodigo = p.getCode() != null && p.getCode().toLowerCase().contains(texto);
+                if (coincideNombre || coincideCodigo) {
                     resultado.add(p);
                 }
             }

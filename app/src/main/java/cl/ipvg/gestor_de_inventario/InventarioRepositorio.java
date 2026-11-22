@@ -1,5 +1,9 @@
 package cl.ipvg.gestor_de_inventario;
 
+import com.google.firebase.firestore.CollectionReference;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,10 +11,22 @@ public class InventarioRepositorio {
 
     private static InventarioRepositorio instancia;
     private final List<Producto> productos;
+    private final CollectionReference productosRef;
+
+    // Interfaces para notificar a la Activity/Fragment cuando Firestore responda
+    public interface OnProductosCargadosListener {
+        void onExito(List<Producto> listaProductos);
+        void onError(Exception e);
+    }
+
+    public interface OnOperacionListener {
+        void onCompletado();
+        void onError(Exception e);
+    }
 
     private InventarioRepositorio() {
         productos = new ArrayList<>();
-        inicializarDatosMuestra();
+        productosRef = FirebaseFirestore.getInstance().collection("productos");
     }
 
     public static synchronized InventarioRepositorio getInstancia() {
@@ -20,55 +36,106 @@ public class InventarioRepositorio {
         return instancia;
     }
 
-    private void inicializarDatosMuestra() {
-        productos.add(new Producto("Producto A", "PRD-001", 24, "$ 12.990", true));
-        productos.add(new Producto("Producto B", "PRD-002", 5, "$ 8.500", true));
-        productos.add(new Producto("Producto C", "PRD-003", 2, "$ 15.000", true));
-        productos.add(new Producto("Producto D", "PRD-004", 0, "$ 3.990", false));
-        productos.add(new Producto("Producto E", "PRD-005", 18, "$ 22.990", true));
-        productos.add(new Producto("Producto F", "PRD-006", 1, "$ 6.490", true));
-        productos.add(new Producto("Producto G", "PRD-007", 42, "$ 1.500", true));
-        productos.add(new Producto("Producto H", "PRD-008", 0, "$ 35.000", false));
-    }
-
-    public List<Producto> obtenerTodos() {
-        return new ArrayList<>(productos);
+    public void obtenerTodos(OnProductosCargadosListener listener) {
+        productosRef.get()
+                .addOnSuccessListener(querySnapshot -> {
+                    productos.clear();
+                    for (QueryDocumentSnapshot doc : querySnapshot) {
+                        Producto p = doc.toObject(Producto.class);
+                        productos.add(p);
+                    }
+                    if (listener != null) {
+                        listener.onExito(new ArrayList<>(productos));
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    if (listener != null) {
+                        listener.onError(e);
+                    }
+                });
     }
 
     public Producto obtenerPorCodigo(String codigo) {
         if (codigo == null) return null;
         for (Producto p : productos) {
-            if (p.getCode().equalsIgnoreCase(codigo)) {
+            if (p.getCode() != null && p.getCode().equalsIgnoreCase(codigo)) {
                 return p;
             }
         }
         return null;
     }
 
-    public void agregarProducto(Producto nuevo) {
-        if (nuevo != null) {
-            productos.add(0, nuevo);
-        }
+    public void agregarProducto(Producto nuevo, OnOperacionListener listener) {
+        if (nuevo == null) return;
+
+        productosRef.add(nuevo)
+                .addOnSuccessListener(documentReference -> {
+                    productos.add(0, nuevo);
+                    if (listener != null) listener.onCompletado();
+                })
+                .addOnFailureListener(e -> {
+                    if (listener != null) listener.onError(e);
+                });
     }
 
-    public void actualizarStock(String codigo, int nuevoStock) {
+    public void actualizarProducto(String codigo, int nuevoStock, String nuevoPrecio, OnOperacionListener listener) {
         if (codigo == null) return;
-        for (Producto p : productos) {
-            if (p.getCode().equalsIgnoreCase(codigo)) {
-                p.setStock(nuevoStock);
-                break;
-            }
-        }
+        boolean nuevoEstado = nuevoStock > 0;
+
+        productosRef.whereEqualTo("code", codigo).get()
+                .addOnSuccessListener(querySnapshot -> {
+                    for (QueryDocumentSnapshot doc : querySnapshot) {
+                        if (nuevoPrecio != null && !nuevoPrecio.trim().isEmpty()) {
+                            doc.getReference().update(
+                                    "stock", nuevoStock,
+                                    "state", nuevoEstado,
+                                    "price", nuevoPrecio
+                            );
+                        } else {
+                            doc.getReference().update(
+                                    "stock", nuevoStock,
+                                    "state", nuevoEstado
+                            );
+                        }
+                    }
+                    Producto local = obtenerPorCodigo(codigo);
+                    if (local != null) {
+                        local.setStock(nuevoStock);
+                        local.setState(nuevoEstado);
+                        if (nuevoPrecio != null && !nuevoPrecio.trim().isEmpty()) {
+                            local.setPrice(nuevoPrecio);
+                        }
+                    }
+                    if (listener != null) listener.onCompletado();
+                })
+                .addOnFailureListener(e -> {
+                    if (listener != null) listener.onError(e);
+                });
     }
 
-    public void eliminarProducto(String codigo) {
+    public void actualizarStock(String codigo, int nuevoStock, OnOperacionListener listener) {
+        actualizarProducto(codigo, nuevoStock, null, listener);
+    }
+
+    public void eliminarProducto(String codigo, OnOperacionListener listener) {
         if (codigo == null) return;
-        for (int i = 0; i < productos.size(); i++) {
-            if (productos.get(i).getCode().equalsIgnoreCase(codigo)) {
-                productos.remove(i);
-                break;
-            }
-        }
+
+        productosRef.whereEqualTo("code", codigo).get()
+                .addOnSuccessListener(querySnapshot -> {
+                    for (QueryDocumentSnapshot doc : querySnapshot) {
+                        doc.getReference().delete();
+                    }
+                    for (int i = 0; i < productos.size(); i++) {
+                        if (productos.get(i).getCode().equalsIgnoreCase(codigo)) {
+                            productos.remove(i);
+                            break;
+                        }
+                    }
+                    if (listener != null) listener.onCompletado();
+                })
+                .addOnFailureListener(e -> {
+                    if (listener != null) listener.onError(e);
+                });
     }
 
     public int contarTotal() {

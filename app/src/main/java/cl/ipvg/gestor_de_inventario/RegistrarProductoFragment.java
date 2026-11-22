@@ -25,6 +25,7 @@ public class RegistrarProductoFragment extends Fragment {
                     String barcode = result.getData().getStringExtra("SCAN_RESULT");
                     if (barcode != null && binding != null) {
                         binding.editCodigoProducto.setText(barcode);
+                        Toast.makeText(getContext(), "Código escaneado: " + barcode, Toast.LENGTH_SHORT).show();
                     }
                 }
             });
@@ -41,6 +42,13 @@ public class RegistrarProductoFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        Worker actual = UserSession.getInstancia().getWorkerActual();
+        if (actual == null || actual.getRol() == null || actual.getRol().get_level() < 3) {
+            Toast.makeText(getContext(), "Acceso denegado: Solo los Administradores pueden registrar productos", Toast.LENGTH_LONG).show();
+            NavHostFragment.findNavController(this).popBackStack();
+            return;
+        }
 
         db = FirebaseFirestore.getInstance();
 

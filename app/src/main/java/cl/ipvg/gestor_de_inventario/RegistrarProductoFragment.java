@@ -25,6 +25,7 @@ public class RegistrarProductoFragment extends Fragment {
                     String barcode = result.getData().getStringExtra("SCAN_RESULT");
                     if (barcode != null && binding != null) {
                         binding.editCodigoProducto.setText(barcode);
+                        Toast.makeText(getContext(), "Código escaneado: " + barcode, Toast.LENGTH_SHORT).show();
                     }
                 }
             });

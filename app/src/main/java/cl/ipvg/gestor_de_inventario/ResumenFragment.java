@@ -9,6 +9,8 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.fragment.NavHostFragment;
 
+import java.util.List;
+
 import cl.ipvg.gestor_de_inventario.databinding.FragmentResumenBinding;
 
 public class ResumenFragment extends Fragment {
@@ -48,11 +50,26 @@ public class ResumenFragment extends Fragment {
     }
 
     private void actualizarResumenKPIs() {
-        if (binding != null) {
-            InventarioRepositorio repo = InventarioRepositorio.getInstancia();
-            binding.txtTotalProductos.setText(String.valueOf(repo.contarTotal()));
-            binding.txtStockCritico.setText(String.valueOf(repo.contarStockCritico()));
-        }
+        if (binding == null) return;
+
+        InventarioRepositorio.getInstancia().obtenerTodos(new InventarioRepositorio.OnProductosCargadosListener() {
+            @Override
+            public void onExito(List<Producto> listaProductos) {
+                if (!isAdded() || binding == null) return;
+
+                InventarioRepositorio repo = InventarioRepositorio.getInstancia();
+                binding.txtTotalProductos.setText(String.valueOf(repo.contarTotal()));
+                binding.txtStockCritico.setText(String.valueOf(repo.contarStockCritico()));
+            }
+
+            @Override
+            public void onError(Exception e) {
+                if (!isAdded() || binding == null) return;
+                InventarioRepositorio repo = InventarioRepositorio.getInstancia();
+                binding.txtTotalProductos.setText(String.valueOf(repo.contarTotal()));
+                binding.txtStockCritico.setText(String.valueOf(repo.contarStockCritico()));
+            }
+        });
     }
 
     @Override

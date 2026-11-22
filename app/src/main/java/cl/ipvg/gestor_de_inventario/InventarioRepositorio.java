@@ -5,7 +5,6 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 
 public class InventarioRepositorio {
@@ -79,30 +78,43 @@ public class InventarioRepositorio {
                 });
     }
 
-    public void actualizarStock(String codigo, int nuevoStock, OnOperacionListener listener) {
+    public void actualizarProducto(String codigo, int nuevoStock, String nuevoPrecio, OnOperacionListener listener) {
         if (codigo == null) return;
         boolean nuevoEstado = nuevoStock > 0;
 
-        // Primero se busca el producto por su codigo en FireStore
         productosRef.whereEqualTo("code", codigo).get()
                 .addOnSuccessListener(querySnapshot -> {
                     for (QueryDocumentSnapshot doc : querySnapshot) {
-                        doc.getReference().update(
-                                "stock", nuevoStock,
-                                "state", nuevoEstado
-                        );
+                        if (nuevoPrecio != null && !nuevoPrecio.trim().isEmpty()) {
+                            doc.getReference().update(
+                                    "stock", nuevoStock,
+                                    "state", nuevoEstado,
+                                    "price", nuevoPrecio
+                            );
+                        } else {
+                            doc.getReference().update(
+                                    "stock", nuevoStock,
+                                    "state", nuevoEstado
+                            );
+                        }
                     }
-                    // Se actualiza tambien el cache local
                     Producto local = obtenerPorCodigo(codigo);
                     if (local != null) {
                         local.setStock(nuevoStock);
                         local.setState(nuevoEstado);
+                        if (nuevoPrecio != null && !nuevoPrecio.trim().isEmpty()) {
+                            local.setPrice(nuevoPrecio);
+                        }
                     }
                     if (listener != null) listener.onCompletado();
                 })
                 .addOnFailureListener(e -> {
                     if (listener != null) listener.onError(e);
                 });
+    }
+
+    public void actualizarStock(String codigo, int nuevoStock, OnOperacionListener listener) {
+        actualizarProducto(codigo, nuevoStock, null, listener);
     }
 
     public void eliminarProducto(String codigo, OnOperacionListener listener) {
@@ -113,7 +125,6 @@ public class InventarioRepositorio {
                     for (QueryDocumentSnapshot doc : querySnapshot) {
                         doc.getReference().delete();
                     }
-                    // Eliminamos de la caché local
                     for (int i = 0; i < productos.size(); i++) {
                         if (productos.get(i).getCode().equalsIgnoreCase(codigo)) {
                             productos.remove(i);

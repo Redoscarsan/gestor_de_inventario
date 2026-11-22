@@ -14,8 +14,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import cl.ipvg.gestor_de_inventario.databinding.FragmentDetalleProductoBinding;
 
-public class
-DetalleProductoFragment extends Fragment {
+public class DetalleProductoFragment extends Fragment {
 
     private FragmentDetalleProductoBinding binding;
     private String codigoProducto;
@@ -43,28 +42,34 @@ DetalleProductoFragment extends Fragment {
             productoActual = InventarioRepositorio.getInstancia().obtenerPorCodigo(codigoProducto);
         }
 
+        Worker workerSesion = UserSession.getInstancia().getWorkerActual();
+        boolean esAdmin = (workerSesion != null && workerSesion.getRol() != null && workerSesion.getRol().get_level() == 3);
+
         if (productoActual != null) {
             binding.txtDetalleNombre.setText(productoActual.getName());
             binding.txtDetalleCodigo.setText(productoActual.getCode());
-            binding.txtDetallePrecio.setText(productoActual.getPrice());
+            binding.editDetallePrecio.setText(productoActual.getPrice());
             stockActual = productoActual.getStock();
         } else {
             binding.txtDetalleNombre.setText(R.string.detalle_no_encontrado);
             binding.txtDetalleCodigo.setText(R.string.placeholder_guiones);
-            binding.txtDetallePrecio.setText(R.string.ejemplo_prod_precio);
+            binding.editDetallePrecio.setText(R.string.ejemplo_prod_precio);
             stockActual = 0;
             binding.btnSumarStock.setEnabled(false);
             binding.btnRestarStock.setEnabled(false);
             binding.btnGuardarCambios.setEnabled(false);
             binding.btnEliminarProducto.setEnabled(false);
+            binding.editDetallePrecio.setEnabled(false);
         }
 
         actualizarVistasStock();
 
-        Worker workerSesion = UserSession.getInstancia().getWorkerActual();
-        boolean esAdmin = (workerSesion != null && workerSesion.getRol() != null && workerSesion.getRol().get_level() == 3);
         if (!esAdmin) {
             binding.btnEliminarProducto.setVisibility(View.GONE);
+            binding.editDetallePrecio.setEnabled(false);
+            binding.editDetallePrecio.setFocusable(false);
+        } else {
+            binding.editDetallePrecio.setEnabled(true);
         }
 
         binding.btnSumarStock.setOnClickListener(v -> {
@@ -84,11 +89,33 @@ DetalleProductoFragment extends Fragment {
         binding.btnGuardarCambios.setOnClickListener(v -> {
             if (codigoProducto == null) return;
 
+            String nuevoPrecio = null;
+            if (esAdmin) {
+                String precioStr = binding.editDetallePrecio.getText().toString().trim();
+                String precioLimpio = precioStr.replace("$", "").trim();
+                if (precioLimpio.isEmpty() || !precioLimpio.matches("^[0-9]+(?:\\.[0-9]+)*$")) {
+                    binding.editDetallePrecio.setError(getString(R.string.msg_precio_invalido));
+                    return;
+                }
+                try {
+                    long precioValor = Long.parseLong(precioLimpio.replace(".", ""));
+                    if (precioValor <= 0) {
+                        binding.editDetallePrecio.setError(getString(R.string.msg_precio_invalido));
+                        return;
+                    }
+                    nuevoPrecio = String.format(java.util.Locale.GERMANY, "$ %,d", precioValor);
+                } catch (NumberFormatException e) {
+                    binding.editDetallePrecio.setError(getString(R.string.msg_precio_invalido));
+                    return;
+                }
+            }
+
             setBotonesAccionHabilitados(false);
 
-            InventarioRepositorio.getInstancia().actualizarStock(
+            InventarioRepositorio.getInstancia().actualizarProducto(
                     codigoProducto,
                     stockActual,
+                    nuevoPrecio,
                     new InventarioRepositorio.OnOperacionListener() {
                         @Override
                         public void onCompletado() {
@@ -172,6 +199,7 @@ DetalleProductoFragment extends Fragment {
         super.onDestroyView();
         binding = null;
     }
+
     private void setBotonesAccionHabilitados(boolean habilitado) {
         if (binding == null) return;
         binding.btnGuardarCambios.setEnabled(habilitado);

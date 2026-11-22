@@ -42,6 +42,13 @@ public class RegistrarProductoFragment extends Fragment {
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        Worker actual = UserSession.getInstancia().getWorkerActual();
+        if (actual == null || actual.getRol() == null || actual.getRol().get_level() < 3) {
+            Toast.makeText(getContext(), "Acceso denegado: Solo los Administradores pueden registrar productos", Toast.LENGTH_LONG).show();
+            NavHostFragment.findNavController(this).popBackStack();
+            return;
+        }
+
         db = FirebaseFirestore.getInstance();
 
         binding.btnGuardarProducto.setOnClickListener(v -> {

@@ -61,6 +61,12 @@ DetalleProductoFragment extends Fragment {
 
         actualizarVistasStock();
 
+        Worker workerSesion = UserSession.getInstancia().getWorkerActual();
+        boolean esAdmin = (workerSesion != null && workerSesion.getRol() != null && workerSesion.getRol().get_level() == 3);
+        if (!esAdmin) {
+            binding.btnEliminarProducto.setVisibility(View.GONE);
+        }
+
         binding.btnSumarStock.setOnClickListener(v -> {
             stockActual++;
             actualizarVistasStock();

@@ -1,11 +1,6 @@
 package cl.ipvg.gestor_de_inventario;
 
-import static java.security.AccessController.getContext;
-
-import android.widget.Toast;
-
 import java.io.Serializable;
-import com.google.firebase.firestore.FirebaseFirestore;
 
 public class Producto implements Serializable {
     private String name;
@@ -14,6 +9,7 @@ public class Producto implements Serializable {
     private String price;
     private boolean state;
 
+    public Producto() {}
     public Producto(String name, String code, int stock, String price, boolean state) {
         this.name = name;
         this.code = code;

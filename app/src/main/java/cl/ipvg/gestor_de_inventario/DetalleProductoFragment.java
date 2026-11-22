@@ -76,28 +76,61 @@ DetalleProductoFragment extends Fragment {
         });
 
         binding.btnGuardarCambios.setOnClickListener(v -> {
-            if (codigoProducto != null) {
-                InventarioRepositorio.getInstancia().actualizarStock(codigoProducto, stockActual);
-            }
-            Toast.makeText(getContext(), R.string.msg_stock_actualizado, Toast.LENGTH_SHORT).show();
-            NavHostFragment.findNavController(DetalleProductoFragment.this).popBackStack();
+            if (codigoProducto == null) return;
+
+            setBotonesAccionHabilitados(false);
+
+            InventarioRepositorio.getInstancia().actualizarStock(
+                    codigoProducto,
+                    stockActual,
+                    new InventarioRepositorio.OnOperacionListener() {
+                        @Override
+                        public void onCompletado() {
+                            if (!isAdded() || getContext() == null) return;
+                            Toast.makeText(getContext(), R.string.msg_stock_actualizado, Toast.LENGTH_SHORT).show();
+                            NavHostFragment.findNavController(DetalleProductoFragment.this).popBackStack();
+                        }
+
+                        @Override
+                        public void onError(Exception e) {
+                            if (!isAdded() || getContext() == null) return;
+                            setBotonesAccionHabilitados(true);
+                            Toast.makeText(getContext(), "Error al actualizar: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                        }
+                    }
+            );
         });
 
         binding.btnEliminarProducto.setOnClickListener(v -> {
-            if (getContext() != null) {
-                new MaterialAlertDialogBuilder(getContext())
-                        .setTitle(R.string.dialog_eliminar_titulo)
-                        .setMessage(R.string.dialog_eliminar_mensaje)
-                        .setPositiveButton(R.string.dialog_eliminar_confirmar, (dialog, which) -> {
-                            if (codigoProducto != null) {
-                                InventarioRepositorio.getInstancia().eliminarProducto(codigoProducto);
-                            }
-                            Toast.makeText(getContext(), R.string.msg_producto_eliminado, Toast.LENGTH_SHORT).show();
-                            NavHostFragment.findNavController(DetalleProductoFragment.this).popBackStack();
-                        })
-                        .setNegativeButton(R.string.dialog_eliminar_cancelar, null)
-                        .show();
-            }
+            if (getContext() == null || codigoProducto == null) return;
+
+            new MaterialAlertDialogBuilder(getContext())
+                    .setTitle(R.string.dialog_eliminar_titulo)
+                    .setMessage(R.string.dialog_eliminar_mensaje)
+                    .setPositiveButton(R.string.dialog_eliminar_confirmar, (dialog, which) -> {
+                        setBotonesAccionHabilitados(false);
+
+                        InventarioRepositorio.getInstancia().eliminarProducto(
+                                codigoProducto,
+                                new InventarioRepositorio.OnOperacionListener() {
+                                    @Override
+                                    public void onCompletado() {
+                                        if (!isAdded() || getContext() == null) return;
+                                        Toast.makeText(getContext(), R.string.msg_producto_eliminado, Toast.LENGTH_SHORT).show();
+                                        NavHostFragment.findNavController(DetalleProductoFragment.this).popBackStack();
+                                    }
+
+                                    @Override
+                                    public void onError(Exception e) {
+                                        if (!isAdded() || getContext() == null) return;
+                                        setBotonesAccionHabilitados(true);
+                                        Toast.makeText(getContext(), "Error al eliminar: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                                    }
+                                }
+                        );
+                    })
+                    .setNegativeButton(R.string.dialog_eliminar_cancelar, null)
+                    .show();
         });
 
         binding.btnVolverCatalogo.setOnClickListener(v ->
@@ -132,5 +165,12 @@ DetalleProductoFragment extends Fragment {
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
+    }
+    private void setBotonesAccionHabilitados(boolean habilitado) {
+        if (binding == null) return;
+        binding.btnGuardarCambios.setEnabled(habilitado);
+        binding.btnEliminarProducto.setEnabled(habilitado);
+        binding.btnSumarStock.setEnabled(habilitado);
+        binding.btnRestarStock.setEnabled(habilitado);
     }
 }

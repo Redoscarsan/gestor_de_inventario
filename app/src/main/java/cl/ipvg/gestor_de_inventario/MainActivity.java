@@ -48,6 +48,7 @@ public class MainActivity extends AppCompatActivity {
             appBarConfiguration = new AppBarConfiguration.Builder(
                     R.id.ResumenFragment,
                     R.id.CatalogoFragment,
+                    R.id.CarritoFragment,
                     R.id.RegistrarProductoFragment
             ).build();
             NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
@@ -55,10 +56,17 @@ public class MainActivity extends AppCompatActivity {
             NavigationUI.setupWithNavController(binding.contentMain.bottomNavigation, navController);
 
             Worker workerActual = UserSession.getInstancia().getWorkerActual();
-            boolean esAdmin = (workerActual != null && workerActual.getRol() != null && workerActual.getRol().get_level() == 3);
-            if (!esAdmin) {
+            int levelAccess = (workerActual != null && workerActual.getRol() != null) ? workerActual.getRol().get_level() : 0;
+
+            if (levelAccess < 3) {
                 binding.contentMain.bottomNavigation.getMenu()
                         .findItem(R.id.RegistrarProductoFragment)
+                        .setVisible(false);
+            }
+
+            if (levelAccess < 2) {
+                binding.contentMain.bottomNavigation.getMenu()
+                        .findItem(R.id.CarritoFragment)
                         .setVisible(false);
             }
         }

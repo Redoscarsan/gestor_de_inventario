@@ -1,0 +1,541 @@
+Index: app/src/main/res/layout/item_worker.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/res/layout/item_worker.xml b/app/src/main/res/layout/item_worker.xml
+new file mode 100644
+--- /dev/null
++++ b/app/src/main/res/layout/item_worker.xml
+@@ -0,0 +1,138 @@
++<?xml version="1.0" encoding="utf-8"?>
++<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:app="http://schemas.android.com/apk/res-auto"
++    xmlns:tools="http://schemas.android.com/tools"
++    android:layout_width="match_parent"
++    android:layout_height="wrap_content"
++    android:layout_marginBottom="12dp"
++    app:cardBackgroundColor="@color/card_glass_bg"
++    app:cardCornerRadius="0dp"
++    app:cardElevation="4dp"
++    android:outlineSpotShadowColor="@color/shadow_purple_spot"
++    android:outlineAmbientShadowColor="@color/shadow_purple_ambient"
++    app:strokeColor="@color/card_glass_stroke"
++    app:strokeWidth="1.5dp"
++    tools:targetApi="p">
++
++    <LinearLayout
++        android:layout_width="match_parent"
++        android:layout_height="wrap_content"
++        android:orientation="vertical"
++        android:padding="16dp">
++
++        <LinearLayout
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:orientation="horizontal"
++            android:gravity="center_vertical">
++
++            <TextView
++                android:id="@+id/txtWorkerNombre"
++                android:layout_width="0dp"
++                android:layout_height="wrap_content"
++                android:layout_weight="1"
++                android:layout_marginEnd="8dp"
++                android:fontFamily="@font/inter"
++                android:text="Nombre Trabajador"
++                android:textColor="@color/text_primary"
++                android:textSize="18sp"
++                android:textStyle="bold" />
++
++            <com.google.android.material.card.MaterialCardView
++                android:id="@+id/cardRolBadge"
++                android:layout_width="wrap_content"
++                android:layout_height="wrap_content"
++                app:cardBackgroundColor="@color/card_stat_bg"
++                app:cardCornerRadius="0dp"
++                app:cardElevation="0dp"
++                app:strokeColor="@color/card_stroke"
++                app:strokeWidth="1dp">
++
++                <TextView
++                    android:id="@+id/txtWorkerRol"
++                    android:layout_width="wrap_content"
++                    android:layout_height="wrap_content"
++                    android:fontFamily="@font/inter"
++                    android:paddingStart="10dp"
++                    android:paddingTop="4dp"
++                    android:paddingEnd="10dp"
++                    android:paddingBottom="4dp"
++                    android:text="ADMINISTRADOR"
++                    android:textColor="@color/primary_purple"
++                    android:textSize="12sp"
++                    android:textStyle="bold" />
++            </com.google.android.material.card.MaterialCardView>
++        </LinearLayout>
++
++        <LinearLayout
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:layout_marginTop="8dp"
++            android:orientation="horizontal">
++
++            <TextView
++                android:id="@+id/txtWorkerRun"
++                android:layout_width="0dp"
++                android:layout_height="wrap_content"
++                android:layout_weight="1"
++                android:fontFamily="@font/inter"
++                android:text="RUN: 12.345.678-9"
++                android:textColor="@color/text_muted"
++                android:textSize="14sp" />
++
++            <TextView
++                android:id="@+id/txtWorkerCiudad"
++                android:layout_width="wrap_content"
++                android:layout_height="wrap_content"
++                android:fontFamily="@font/inter"
++                android:text="Concepción"
++                android:textColor="@color/text_secondary"
++                android:textSize="14sp" />
++        </LinearLayout>
++
++        <LinearLayout
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:layout_marginTop="14dp"
++            android:orientation="horizontal">
++
++            <com.google.android.material.button.MaterialButton
++                android:id="@+id/btnEditarRol"
++                android:layout_width="0dp"
++                android:layout_height="wrap_content"
++                android:layout_weight="1"
++                android:minHeight="44dp"
++                android:layout_marginEnd="6dp"
++                android:background="@drawable/bg_btn_metallic_primary"
++                android:fontFamily="@font/inter"
++                android:text="CAMBIAR ROL"
++                android:textColor="@color/white"
++                android:textSize="13sp"
++                android:textStyle="bold"
++                app:backgroundTint="@null"
++                app:cornerRadius="0dp"
++                app:elevation="2dp"
++                tools:ignore="VisualLintButtonSize" />
++
++            <com.google.android.material.button.MaterialButton
++                android:id="@+id/btnEliminarWorker"
++                android:layout_width="0dp"
++                android:layout_height="wrap_content"
++                android:layout_weight="1"
++                android:minHeight="44dp"
++                android:layout_marginStart="6dp"
++                android:background="@drawable/bg_btn_glass_danger"
++                android:fontFamily="@font/inter"
++                android:text="ELIMINAR"
++                android:textColor="@color/badge_danger_text"
++                android:textSize="13sp"
++                android:textStyle="bold"
++                app:backgroundTint="@null"
++                app:cornerRadius="0dp"
++                app:elevation="2dp"
++                tools:ignore="VisualLintButtonSize" />
++        </LinearLayout>
++
++    </LinearLayout>
++
++</com.google.android.material.card.MaterialCardView>
+Index: app/src/main/java/cl/ipvg/gestor_de_inventario/RolesFragment.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/cl/ipvg/gestor_de_inventario/RolesFragment.java b/app/src/main/java/cl/ipvg/gestor_de_inventario/RolesFragment.java
+new file mode 100644
+--- /dev/null
++++ b/app/src/main/java/cl/ipvg/gestor_de_inventario/RolesFragment.java
+@@ -0,0 +1,240 @@
++package cl.ipvg.gestor_de_inventario;
++
++import android.os.Bundle;
++import android.view.LayoutInflater;
++import android.view.View;
++import android.view.ViewGroup;
++import android.widget.TextView;
++import android.widget.Toast;
++
++import androidx.annotation.NonNull;
++import androidx.fragment.app.Fragment;
++import androidx.navigation.fragment.NavHostFragment;
++import androidx.recyclerview.widget.LinearLayoutManager;
++import androidx.recyclerview.widget.RecyclerView;
++
++import com.google.android.material.dialog.MaterialAlertDialogBuilder;
++import com.google.firebase.auth.FirebaseAuth;
++import com.google.firebase.auth.FirebaseUser;
++import com.google.firebase.firestore.DocumentSnapshot;
++import com.google.firebase.firestore.FirebaseFirestore;
++
++import java.util.ArrayList;
++import java.util.List;
++
++import cl.ipvg.gestor_de_inventario.databinding.FragmentRolesBinding;
++
++public class RolesFragment extends Fragment {
++
++    private FragmentRolesBinding binding;
++    private FirebaseFirestore db;
++    private final List<WorkerItem> listaWorkers = new ArrayList<>();
++    private WorkerAdapter adapter;
++
++    public static class WorkerItem {
++        public String docId;
++        public Worker worker;
++
++        public WorkerItem(String docId, Worker worker) {
++            this.docId = docId;
++            this.worker = worker;
++        }
++    }
++
++    @Override
++    public View onCreateView(
++            @NonNull LayoutInflater inflater, ViewGroup container,
++            Bundle savedInstanceState
++    ) {
++        binding = FragmentRolesBinding.inflate(inflater, container, false);
++        return binding.getRoot();
++    }
++
++    @Override
++    public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
++        super.onViewCreated(view, savedInstanceState);
++
++        db = FirebaseFirestore.getInstance();
++
++        // Validar seguridad: Solo el nivel 3 (Administrador) puede ver este fragmento
++        Worker actual = UserSession.getInstancia().getWorkerActual();
++        if (actual == null || actual.getRol() == null || actual.getRol().get_level() < 3) {
++            Toast.makeText(getContext(), "Acceso restringido: Requiere permisos de Administrador", Toast.LENGTH_LONG).show();
++            NavHostFragment.findNavController(this).popBackStack();
++            return;
++        }
++
++        adapter = new WorkerAdapter(listaWorkers);
++        binding.rvWorkers.setLayoutManager(new LinearLayoutManager(getContext()));
++        binding.rvWorkers.setAdapter(adapter);
++
++        cargarTrabajadoresDesdeFirestore();
++    }
++
++    private void cargarTrabajadoresDesdeFirestore() {
++        db.collection("Worker")
++                .get()
++                .addOnSuccessListener(queryDocumentSnapshots -> {
++                    listaWorkers.clear();
++                    for (DocumentSnapshot doc : queryDocumentSnapshots.getDocuments()) {
++                        Worker w = doc.toObject(Worker.class);
++                        if (w != null) {
++                            listaWorkers.add(new WorkerItem(doc.getId(), w));
++                        }
++                    }
++
++                    if (adapter != null) {
++                        adapter.notifyDataSetChanged();
++                    }
++
++                    if (binding != null) {
++                        if (listaWorkers.isEmpty()) {
++                            binding.txtSinWorkers.setVisibility(View.VISIBLE);
++                            binding.rvWorkers.setVisibility(View.GONE);
++                        } else {
++                            binding.txtSinWorkers.setVisibility(View.GONE);
++                            binding.rvWorkers.setVisibility(View.VISIBLE);
++                        }
++                    }
++                })
++                .addOnFailureListener(e -> {
++                    if (getContext() != null) {
++                        Toast.makeText(getContext(), "Error al cargar trabajadores: " + e.getLocalizedMessage(), Toast.LENGTH_SHORT).show();
++                    }
++                });
++    }
++
++    private class WorkerAdapter extends RecyclerView.Adapter<WorkerAdapter.WorkerViewHolder> {
++        private final List<WorkerItem> items;
++
++        public WorkerAdapter(List<WorkerItem> items) {
++            this.items = items;
++        }
++
++        @NonNull
++        @Override
++        public WorkerViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
++            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_worker, parent, false);
++            return new WorkerViewHolder(view);
++        }
++
++        @Override
++        public void onBindViewHolder(@NonNull WorkerViewHolder holder, int position) {
++            WorkerItem item = items.get(position);
++            Worker w = item.worker;
++
++            String nombreCompleto = (w.get_first_name() != null ? w.get_first_name() : "") + " " +
++                    (w.get_second_name() != null ? w.get_second_name() : "");
++            holder.txtNombre.setText(nombreCompleto.trim());
++            holder.txtRun.setText("RUN: " + (w.get_run() != null ? w.get_run() : "---"));
++            holder.txtCiudad.setText(w.get_city() != null ? w.get_city() : "");
++
++            Role rol = w.getRol();
++            String nombreRol = rol != null && rol.get_role_name() != null ? rol.get_role_name().toUpperCase() : "SIN ROL";
++            holder.txtRol.setText(nombreRol);
++
++            holder.btnEditarRol.setOnClickListener(v -> mostrarDialogoCambiarRol(item));
++            holder.btnEliminarWorker.setOnClickListener(v -> mostrarDialogoEliminar(item));
++        }
++
++        @Override
++        public int getItemCount() {
++            return items.size();
++        }
++
++        class WorkerViewHolder extends RecyclerView.ViewHolder {
++            TextView txtNombre, txtRun, txtCiudad, txtRol;
++            View btnEditarRol, btnEliminarWorker;
++
++            public WorkerViewHolder(@NonNull View itemView) {
++                super(itemView);
++                txtNombre = itemView.findViewById(R.id.txtWorkerNombre);
++                txtRun = itemView.findViewById(R.id.txtWorkerRun);
++                txtCiudad = itemView.findViewById(R.id.txtWorkerCiudad);
++                txtRol = itemView.findViewById(R.id.txtWorkerRol);
++                btnEditarRol = itemView.findViewById(R.id.btnEditarRol);
++                btnEliminarWorker = itemView.findViewById(R.id.btnEliminarWorker);
++            }
++        }
++    }
++
++    private boolean esMismaCuenta(String docId) {
++        // Un administrador no puede borrar ni modificar su propia cuenta
++        FirebaseUser current = FirebaseAuth.getInstance().getCurrentUser();
++        return current != null && current.getUid().equals(docId);
++    }
++
++    private void mostrarDialogoCambiarRol(WorkerItem item) {
++        if (getContext() == null) return;
++
++        if (esMismaCuenta(item.docId)) {
++            Toast.makeText(getContext(), "No puedes modificar tu propia cuenta de Administrador.", Toast.LENGTH_SHORT).show();
++            return;
++        }
++
++        String[] opcionesRoles = {"Reponedor (Nivel 1)", "Cajero (Nivel 2)", "Administrador (Nivel 3)"};
++        final int[] seleccion = {0};
++
++        Role rolActual = item.worker.getRol();
++        if (rolActual != null) {
++            if (rolActual.get_level() == 2) seleccion[0] = 1;
++            else if (rolActual.get_level() == 3) seleccion[0] = 2;
++        }
++
++        new MaterialAlertDialogBuilder(getContext())
++                .setTitle("Asignar Rol a " + item.worker.get_first_name())
++                .setSingleChoiceItems(opcionesRoles, seleccion[0], (dialog, which) -> seleccion[0] = which)
++                .setPositiveButton("Guardar", (dialog, which) -> {
++                    Role nuevoRol;
++                    if (seleccion[0] == 0) {
++                        nuevoRol = new Role("Reponedor", "Acceso a consulta de inventario", 1, "REPONEDOR");
++                    } else if (seleccion[0] == 1) {
++                        nuevoRol = new Role("Cajero", "Acceso a consulta y ajuste de stock", 2, "CAJERO");
++                    } else {
++                        nuevoRol = new Role("Administrador", "Acceso total a la aplicación y personal", 3, "ADMINISTRADOR");
++                    }
++
++                    db.collection("Worker")
++                            .document(item.docId)
++                            .update("rol", nuevoRol)
++                            .addOnSuccessListener(aVoid -> {
++                                Toast.makeText(getContext(), "Rol actualizado correctamente", Toast.LENGTH_SHORT).show();
++                                cargarTrabajadoresDesdeFirestore();
++                            })
++                            .addOnFailureListener(e -> Toast.makeText(getContext(), "Error al actualizar rol: " + e.getLocalizedMessage(), Toast.LENGTH_LONG).show());
++                })
++                .setNegativeButton("Cancelar", null)
++                .show();
++    }
++
++    private void mostrarDialogoEliminar(WorkerItem item) {
++        if (getContext() == null) return;
++
++        if (esMismaCuenta(item.docId)) {
++            Toast.makeText(getContext(), "No puedes eliminar tu propia cuenta de Administrador.", Toast.LENGTH_SHORT).show();
++            return;
++        }
++
++        new MaterialAlertDialogBuilder(getContext())
++                .setTitle("¿Eliminar Trabajador?")
++                .setMessage("¿Estás seguro de que deseas eliminar a " + item.worker.get_first_name() + " del sistema?")
++                .setPositiveButton("Sí, Eliminar", (dialog, which) -> {
++                    db.collection("Worker")
++                            .document(item.docId)
++                            .delete()
++                            .addOnSuccessListener(aVoid -> {
++                                Toast.makeText(getContext(), "Trabajador eliminado del sistema", Toast.LENGTH_SHORT).show();
++                                cargarTrabajadoresDesdeFirestore();
++                            })
++                            .addOnFailureListener(e -> Toast.makeText(getContext(), "Error al eliminar: " + e.getLocalizedMessage(), Toast.LENGTH_LONG).show());
++                })
++                .setNegativeButton("Cancelar", null)
++                .show();
++    }
++
++    @Override
++    public void onDestroyView() {
++        super.onDestroyView();
++        binding = null;
++    }
++}
+Index: app/src/main/java/cl/ipvg/gestor_de_inventario/MainActivity.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package cl.ipvg.gestor_de_inventario;\r\n\r\nimport android.content.Intent;\r\nimport android.os.Bundle;\r\n\r\nimport androidx.activity.EdgeToEdge;\r\nimport androidx.appcompat.app.AppCompatActivity;\r\nimport androidx.core.graphics.Insets;\r\nimport androidx.core.view.ViewCompat;\r\nimport androidx.core.view.WindowInsetsCompat;\r\nimport androidx.navigation.NavController;\r\nimport androidx.navigation.ui.AppBarConfiguration;\r\nimport androidx.navigation.ui.NavigationUI;\r\nimport androidx.navigation.fragment.NavHostFragment;\r\n\r\nimport cl.ipvg.gestor_de_inventario.databinding.ActivityMainBinding;\r\n\r\nimport android.view.Menu;\r\nimport android.view.MenuItem;\r\nimport android.widget.Toast;\r\n\r\npublic class MainActivity extends AppCompatActivity {\r\n\r\n    private AppBarConfiguration appBarConfiguration;\r\n\r\n    @Override\r\n    protected void onCreate(Bundle savedInstanceState) {\r\n        super.onCreate(savedInstanceState);\r\n        EdgeToEdge.enable(this);\r\n\r\n        ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());\r\n        setContentView(binding.getRoot());\r\n\r\n        ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {\r\n            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());\r\n            binding.appBar.setPadding(0, systemBars.top, 0, 0);\r\n            binding.contentMain.bottomNavigation.setPadding(0, 0, 0, systemBars.bottom);\r\n            return WindowInsetsCompat.CONSUMED;\r\n        });\r\n        setSupportActionBar(binding.toolbar);\r\n\r\n        NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()\r\n                .findFragmentById(R.id.nav_host_fragment_content_main);\r\n\r\n        if (navHostFragment != null) {\r\n            NavController navController = navHostFragment.getNavController();\r\n\r\n            appBarConfiguration = new AppBarConfiguration.Builder(\r\n                    R.id.ResumenFragment,\r\n                    R.id.CatalogoFragment,\r\n                    R.id.RegistrarProductoFragment\r\n            ).build();\r\n            NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);\r\n\r\n            NavigationUI.setupWithNavController(binding.contentMain.bottomNavigation, navController);\r\n\r\n            Worker workerActual = UserSession.getInstancia().getWorkerActual();\r\n            boolean esAdmin = (workerActual != null && workerActual.getRol() != null && workerActual.getRol().get_level() == 3);\r\n            if (!esAdmin) {\r\n                binding.contentMain.bottomNavigation.getMenu()\r\n                        .findItem(R.id.RegistrarProductoFragment)\r\n                        .setVisible(false);\r\n            }\r\n        }\r\n    }\r\n\r\n    @Override\r\n    public boolean onCreateOptionsMenu(Menu menu) {\r\n        getMenuInflater().inflate(R.menu.menu_main, menu);\r\n        return true;\r\n    }\r\n    @Override\r\n    public boolean onPrepareOptionsMenu(Menu menu) {\r\n        MenuItem itemRoles = menu.findItem(R.id.action_admin_roles_top);\r\n\r\n        if (itemRoles != null) {\r\n            Worker workerActual = UserSession.getInstancia().getWorkerActual();\r\n            boolean esAdmin = (workerActual != null && workerActual.getRol() != null && workerActual.getRol().get_level() == 3);\r\n\r\n            // Si es Admin muestra el apartado de 'Roles'; si no, permanecera oculto\r\n            itemRoles.setVisible(esAdmin);\r\n        }\r\n        return super.onPrepareOptionsMenu(menu);\r\n    }\r\n    @Override\r\n    public boolean onOptionsItemSelected(MenuItem item) {\r\n        int id = item.getItemId();\r\n        if (id == R.id.action_toggle_theme) {\r\n            int currentNightMode = getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK;\r\n            if (currentNightMode == android.content.res.Configuration.UI_MODE_NIGHT_YES) {\r\n                androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO);\r\n            } else {\r\n                androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES);\r\n            }\r\n            return true;\r\n        } else if (id == R.id.action_logout_top){\r\n            // Se limpia la sesion en local y la de firebase Auth\r\n            com.google.firebase.auth.FirebaseAuth.getInstance().signOut();\r\n            UserSession.getInstancia().cerrarSesion();\r\n\r\n            Intent intent = new Intent(MainActivity.this, AuthActivity.class);\r\n            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);\r\n            startActivity(intent);\r\n            finish();\r\n            return true;\r\n        } else if (id == R.id.action_admin_roles_top){\r\n            Worker workerActual = UserSession.getInstancia().getWorkerActual();\r\n\r\n            if (workerActual != null && workerActual.getRol() != null && workerActual.getRol().get_level() == 3) {\r\n                NavHostFragment hostFragment = (NavHostFragment) getSupportFragmentManager()\r\n                        .findFragmentById(R.id.nav_host_fragment_content_main);\r\n                if (hostFragment != null) {\r\n                    hostFragment.getNavController().navigate(R.id.RolesFragment);\r\n                }\r\n            } else {\r\n                Toast.makeText(this, \"Acceso restringido: Requiere permisos de Administrador.\", Toast.LENGTH_SHORT).show();\r\n            }\r\n            return true;\r\n        }\r\n\r\n        return super.onOptionsItemSelected(item);\r\n    }\r\n\r\n    @Override\r\n    public boolean onSupportNavigateUp() {\r\n        NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()\r\n                .findFragmentById(R.id.nav_host_fragment_content_main);\r\n        boolean handled = false;\r\n        if (navHostFragment != null) {\r\n            NavController navController = navHostFragment.getNavController();\r\n            handled = NavigationUI.navigateUp(navController, appBarConfiguration);\r\n        }\r\n        return handled || super.onSupportNavigateUp();\r\n    }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/cl/ipvg/gestor_de_inventario/MainActivity.java b/app/src/main/java/cl/ipvg/gestor_de_inventario/MainActivity.java
+--- a/app/src/main/java/cl/ipvg/gestor_de_inventario/MainActivity.java
++++ b/app/src/main/java/cl/ipvg/gestor_de_inventario/MainActivity.java
+@@ -48,6 +48,7 @@
+             appBarConfiguration = new AppBarConfiguration.Builder(
+                     R.id.ResumenFragment,
+                     R.id.CatalogoFragment,
++                    R.id.CarritoFragment,
+                     R.id.RegistrarProductoFragment
+             ).build();
+             NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
+@@ -55,12 +56,19 @@
+             NavigationUI.setupWithNavController(binding.contentMain.bottomNavigation, navController);
+ 
+             Worker workerActual = UserSession.getInstancia().getWorkerActual();
+-            boolean esAdmin = (workerActual != null && workerActual.getRol() != null && workerActual.getRol().get_level() == 3);
+-            if (!esAdmin) {
++            int levelAccess = (workerActual != null && workerActual.getRol() != null) ? workerActual.getRol().get_level() : 0;
++
++            if (levelAccess < 3) {
+                 binding.contentMain.bottomNavigation.getMenu()
+                         .findItem(R.id.RegistrarProductoFragment)
+                         .setVisible(false);
+             }
++
++            if (levelAccess < 2) {
++                binding.contentMain.bottomNavigation.getMenu()
++                        .findItem(R.id.CarritoFragment)
++                        .setVisible(false);
++            }
+         }
+     }
+ 
+Index: app/src/main/res/layout/fragment_roles.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/res/layout/fragment_roles.xml b/app/src/main/res/layout/fragment_roles.xml
+new file mode 100644
+--- /dev/null
++++ b/app/src/main/res/layout/fragment_roles.xml
+@@ -0,0 +1,66 @@
++<?xml version="1.0" encoding="utf-8"?>
++<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:app="http://schemas.android.com/apk/res-auto"
++    xmlns:tools="http://schemas.android.com/tools"
++    android:layout_width="match_parent"
++    android:layout_height="match_parent"
++    android:fillViewport="true"
++    android:background="@drawable/bg_screen_gradient"
++    tools:targetApi="p"
++    tools:ignore="UnusedAttribute"
++    tools:context=".RolesFragment">
++
++    <LinearLayout
++        android:layout_width="match_parent"
++        android:layout_height="wrap_content"
++        android:orientation="vertical"
++        android:paddingStart="20dp"
++        android:paddingTop="24dp"
++        android:paddingEnd="20dp"
++        android:paddingBottom="28dp">
++
++        <TextView
++            android:id="@+id/txtTituloRoles"
++            android:layout_width="wrap_content"
++            android:layout_height="wrap_content"
++            android:layout_gravity="center_horizontal"
++            android:fontFamily="@font/inter"
++            android:text="Gestión de Roles"
++            android:textColor="@color/text_primary"
++            android:textSize="28sp"
++            android:textStyle="bold" />
++
++        <TextView
++            android:id="@+id/txtSubtituloRoles"
++            android:layout_width="wrap_content"
++            android:layout_height="wrap_content"
++            android:layout_gravity="center_horizontal"
++            android:layout_marginTop="4dp"
++            android:fontFamily="@font/inter"
++            android:text="Administración de permisos de personal"
++            android:textColor="@color/text_secondary"
++            android:textSize="14sp" />
++
++        <TextView
++            android:id="@+id/txtSinWorkers"
++            android:layout_width="wrap_content"
++            android:layout_height="wrap_content"
++            android:layout_gravity="center_horizontal"
++            android:layout_marginTop="32dp"
++            android:fontFamily="@font/inter"
++            android:text="No hay trabajadores registrados en Firestore"
++            android:textColor="@color/text_muted"
++            android:textSize="16sp"
++            android:visibility="gone" />
++
++        <androidx.recyclerview.widget.RecyclerView
++            android:id="@+id/rvWorkers"
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:layout_marginTop="22dp"
++            android:clipToPadding="false"
++            tools:listitem="@layout/item_worker" />
++
++    </LinearLayout>
++
++</androidx.core.widget.NestedScrollView>
+Index: app/src/main/res/navigation/nav_graph.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<navigation xmlns:android=\"http://schemas.android.com/apk/res/android\"\r\n    xmlns:app=\"http://schemas.android.com/apk/res-auto\"\r\n    xmlns:tools=\"http://schemas.android.com/tools\"\r\n    android:id=\"@+id/nav_graph\"\r\n    app:startDestination=\"@id/ResumenFragment\">\r\n\r\n    <fragment\r\n        android:id=\"@+id/ResumenFragment\"\r\n        android:name=\"cl.ipvg.gestor_de_inventario.ResumenFragment\"\r\n        android:label=\"@string/resumen_nav_label\"\r\n        tools:layout=\"@layout/fragment_resumen\">\r\n\r\n        <action\r\n            android:id=\"@+id/action_ResumenFragment_to_CatalogoFragment\"\r\n            app:destination=\"@id/CatalogoFragment\" />\r\n\r\n        <action\r\n            android:id=\"@+id/action_ResumenFragment_to_RegistrarProductoFragment\"\r\n            app:destination=\"@id/RegistrarProductoFragment\" />\r\n    </fragment>\r\n\r\n    <fragment\r\n        android:id=\"@+id/CatalogoFragment\"\r\n        android:name=\"cl.ipvg.gestor_de_inventario.CatalogoFragment\"\r\n        android:label=\"@string/catalogo_nav_label\"\r\n        tools:layout=\"@layout/fragment_catalogo\">\r\n\r\n        <action\r\n            android:id=\"@+id/action_CatalogoFragment_to_ResumenFragment\"\r\n            app:destination=\"@id/ResumenFragment\" />\r\n\r\n        <action\r\n            android:id=\"@+id/action_CatalogoFragment_to_DetalleProductoFragment\"\r\n            app:destination=\"@id/DetalleProductoFragment\" />\r\n    </fragment>\r\n\r\n    <fragment\r\n        android:id=\"@+id/RegistrarProductoFragment\"\r\n        android:name=\"cl.ipvg.gestor_de_inventario.RegistrarProductoFragment\"\r\n        android:label=\"@string/titulo_registrar\"\r\n        tools:layout=\"@layout/fragment_registrar_producto\">\r\n\r\n        <action\r\n            android:id=\"@+id/action_RegistrarProductoFragment_to_ResumenFragment\"\r\n            app:destination=\"@id/ResumenFragment\" />\r\n\r\n        <action\r\n            android:id=\"@+id/action_RegistrarProductoFragment_to_CatalogoFragment\"\r\n            app:destination=\"@id/CatalogoFragment\"\r\n            app:popUpTo=\"@id/ResumenFragment\" />\r\n    </fragment>\r\n\r\n    <fragment\r\n        android:id=\"@+id/DetalleProductoFragment\"\r\n        android:name=\"cl.ipvg.gestor_de_inventario.DetalleProductoFragment\"\r\n        android:label=\"@string/titulo_detalle\"\r\n        tools:layout=\"@layout/fragment_detalle_producto\">\r\n\r\n        <action\r\n            android:id=\"@+id/action_DetalleProductoFragment_to_CatalogoFragment\"\r\n            app:destination=\"@id/CatalogoFragment\" />\r\n    </fragment>\r\n\r\n    <fragment\r\n        android:id=\"@+id/RolesFragment\"\r\n        android:name=\"cl.ipvg.gestor_de_inventario.RolesFragment\"\r\n        android:label=\"@string/roles_nav_label\"\r\n        tools:layout=\"@layout/fragment_roles\">\r\n\r\n        <action\r\n            android:id=\"@+id/action_RolesFragment_to_ResumenFragment\"\r\n            app:destination=\"@id/ResumenFragment\" />\r\n    </fragment>\r\n\r\n</navigation>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/res/navigation/nav_graph.xml b/app/src/main/res/navigation/nav_graph.xml
+--- a/app/src/main/res/navigation/nav_graph.xml
++++ b/app/src/main/res/navigation/nav_graph.xml
+@@ -73,4 +73,15 @@
+             app:destination="@id/ResumenFragment" />
+     </fragment>
+ 
++    <fragment
++        android:id="@+id/CarritoFragment"
++        android:name="cl.ipvg.gestor_de_inventario.CarritoFragment"
++        android:label="@string/carrito_nav_label"
++        tools:layout="@layout/fragment_carrito">
++
++        <action
++            android:id="@+id/action_CarritoFragment_to_ResumenFragment"
++            app:destination="@id/ResumenFragment" />
++    </fragment>
++
+ </navigation>
+\ No newline at end of file

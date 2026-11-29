@@ -12,6 +12,11 @@
         android:title="@string/catalogo_nav_label" />
 
     <item
+        android:id="@+id/CarritoFragment"
+        android:icon="@drawable/ic_nav_cart"
+        android:title="@string/carrito_nav_label" />
+
+    <item
         android:id="@+id/RegistrarProductoFragment"
         android:icon="@drawable/ic_nav_add"
         android:title="@string/registrar_nav_label" />

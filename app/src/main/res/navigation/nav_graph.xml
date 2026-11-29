@@ -73,4 +73,15 @@
             app:destination="@id/ResumenFragment" />
     </fragment>
 
+    <fragment
+        android:id="@+id/CarritoFragment"
+        android:name="cl.ipvg.gestor_de_inventario.CarritoFragment"
+        android:label="@string/carrito_nav_label"
+        tools:layout="@layout/fragment_carrito">
+
+        <action
+            android:id="@+id/action_CarritoFragment_to_ResumenFragment"
+            app:destination="@id/ResumenFragment" />
+    </fragment>
+
 </navigation>

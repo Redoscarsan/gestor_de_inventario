@@ -117,4 +117,18 @@
     <string name="hint_address">Av. O\'Higgins 123</string>
     <string name="btn_confirmar_registro">REGISTRAR TRABAJADOR</string>
     <string name="btn_volver_login">VOLVER AL LOGIN</string>
+
+    <!-- Textos Carrito / Venta -->
+    <string name="carrito_nav_label">Carrito</string>
+    <string name="titulo_carrito">Carrito de Compras</string>
+    <string name="subtitulo_carrito">Punto de Venta</string>
+    <string name="btn_pagar">PAGAR</string>
+    <string name="label_total_pagar">Total:</string>
+    <string name="hint_codigo_carrito">Código de producto</string>
+    <string name="btn_agregar_carrito">AGREGAR</string>
+    <string name="btn_escanear_carrito">ESCANEAR</string>
+    <string name="msg_carrito_vacio">El carrito está vacío</string>
+    <string name="msg_venta_exitosa">¡Venta realizada con éxito!</string>
+    <string name="msg_stock_insuficiente">No hay suficiente stock disponible</string>
+    <string name="msg_producto_no_encontrado">Producto no encontrado en inventario</string>
 </resources>

@@ -97,8 +97,8 @@ public class RegisterActivity extends AppCompatActivity {
         mAuth.createUserWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, authTask -> {
                     if (authTask.isSuccessful() && authTask.getResult().getUser() != null) {
-                        // De momento el rol por defecto será el de administrador para poder probar todas las funcionalidades disponibles
-                        Role defaultRole = new Role("Administrador", "Acceso a todas las funcionalidades de la app", 3, "ADMINISTRADOR");
+                        // Rol por defecto asignado al registrarse: Reponedor (Nivel 1)
+                        Role defaultRole = new Role("Reponedor", "Acceso a consulta de inventario y ajuste de stock", 1, "REPONEDOR");
 
                         Worker newWorker = new Worker(firstName, secondName, city, region, country, run, address, phone, defaultRole);
                         // Se utilizará el id generado por firebase Auth para acceder a cada registro de FireStore

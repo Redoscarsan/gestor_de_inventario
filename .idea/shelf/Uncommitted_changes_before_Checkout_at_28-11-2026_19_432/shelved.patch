@@ -1,0 +1,22 @@
+Index: app/src/main/res/menu/bottom_nav_menu.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<menu xmlns:android=\"http://schemas.android.com/apk/res/android\">\r\n\r\n    <item\r\n        android:id=\"@+id/ResumenFragment\"\r\n        android:icon=\"@drawable/ic_nav_home\"\r\n        android:title=\"@string/resumen_nav_label\" />\r\n\r\n    <item\r\n        android:id=\"@+id/CatalogoFragment\"\r\n        android:icon=\"@drawable/ic_nav_inventory\"\r\n        android:title=\"@string/catalogo_nav_label\" />\r\n\r\n    <item\r\n        android:id=\"@+id/RegistrarProductoFragment\"\r\n        android:icon=\"@drawable/ic_nav_add\"\r\n        android:title=\"@string/registrar_nav_label\" />\r\n\r\n</menu>\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/res/menu/bottom_nav_menu.xml b/app/src/main/res/menu/bottom_nav_menu.xml
+--- a/app/src/main/res/menu/bottom_nav_menu.xml	(revision 3d49820b0a54b31f06fb8ac73b8731fbd4855dc1)
++++ b/app/src/main/res/menu/bottom_nav_menu.xml	(date 1795616333758)
+@@ -11,6 +11,11 @@
+         android:icon="@drawable/ic_nav_inventory"
+         android:title="@string/catalogo_nav_label" />
+ 
++    <item
++        android:id="@+id/CarritoFragment"
++        android:icon="@drawable/ic_nav_cart"
++        android:title="@string/carrito_nav_label" />
++
+     <item
+         android:id="@+id/RegistrarProductoFragment"
+         android:icon="@drawable/ic_nav_add"
